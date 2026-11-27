@@ -1,0 +1,1205 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>
+/* Nieuwe pagina begint altijd bovenaan, tenzij de link naar een sectie (#...) wijst (12/11) */
+(function () {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  function toTop() {
+    if (location.hash) return;
+    var h = document.documentElement, b = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); h.style.scrollBehavior = b;
+  }
+  toTop();
+  document.addEventListener('DOMContentLoaded', toTop);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) toTop(); });
+  window.addEventListener('load', function () {
+    toTop();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('ready'); }); });
+  });
+})();
+</script>
+</head><body>
+<title>Wilko Home Herontwerp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: inhoud bepaalt de vorm. Hero met bewijs, probleem -> oplossing,
+   kanalen als gelijkwaardige kaarten, content als aparte brede kaart,
+   één afsluitend conversieblok. Stijlgids Wilko: Outfit, paars-blauw, geel/rood accent. */
+:root {
+  --primary: #4a3aff;
+  --primary-dark: #3022cd;
+  --primary-deep: #2417ae;
+  --yellow: #ffd600;
+  --red: #ff6262;
+  --ink: #14142b;
+  --text: #605c78;
+  --muted: #8184a3;
+  --line: #e4e4ef;
+  --surface: #ffffff;
+  --tint: #f8f9ff;
+  --lavender: #e5ebff;
+  --on-dark: #ffffff;
+  --on-dark-soft: #d9d6ff;
+  --logo-grey: #58585a;
+
+  --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s12: 96px; --s16: 128px;
+  --section-y: var(--s16);
+  --radius: 24px;
+  --radius-sm: 12px;
+  --shadow: 0 4px 22px rgba(8, 15, 52, .05);
+  --shadow-hover: 0 14px 40px rgba(20, 20, 43, .10);
+  --max: 1200px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+@media (max-width: 991px) { :root { --section-y: 104px; } }
+@media (max-width: 767px) { :root { --section-y: 80px; --radius: 20px; } }
+@media (max-width: 479px) { :root { --section-y: 64px; } }
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+html.ready { scroll-behavior: smooth; } /* 16/11: pas na het laden, zodat een nieuwe pagina niet zichtbaar naar boven schuift */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--surface); color: var(--text); font-family: var(--font); font-size: 18px; line-height: 1.65; font-weight: 400; overflow-x: clip; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { color: var(--ink); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.1; }
+h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.18; }
+h3 { font-size: 22px; line-height: 1.3; }
+p { margin: 0; }
+.wrap { max-width: calc(var(--max) + 48px); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+@media (min-width: 768px) { .wrap { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); } }
+.section { padding-block: var(--section-y); }
+.eyebrow { color: var(--primary); text-transform: uppercase; letter-spacing: .12em; font-size: 14px; font-weight: 500; margin-bottom: var(--s2); display: block; }
+.lead { font-size: 19px; max-width: 34em; }
+.stack > * + * { margin-top: var(--s3); }
+.section-head { max-width: 640px; margin-bottom: var(--s6); }
+.section-head.center { margin-inline: auto; text-align: center; }
+.section-head p { margin-top: var(--s3); }
+
+/* Knoppen */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); padding: 18px 32px; border-radius: 10px;
+       font: 500 17px/1.2 var(--font); text-decoration: none; border: 1px solid var(--primary); transition: transform .25s, background-color .25s, color .25s, border-color .25s; cursor: pointer; }
+.btn-primary { background: var(--primary); color: var(--on-dark); }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-2px); }
+.btn-secondary { background: transparent; color: var(--primary); }
+.btn-secondary:hover { background: var(--primary); color: var(--on-dark); transform: translateY(-2px); }
+.btn-light { background: var(--surface); color: var(--primary); border-color: var(--surface); }
+.btn-light:hover { background: var(--tint); transform: translateY(-2px); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.text-link { display: inline-flex; align-items: center; gap: 10px; color: var(--primary); font-weight: 500; text-decoration: none; }
+.text-link::before { content: ""; width: 14px; height: 2px; background: currentColor; transition: width .25s; }
+.text-link:hover::before { width: 24px; }
+
+/* Header */
+.site-header { position: sticky; top: calc(env(safe-area-inset-top, 0px) - var(--topbar-h, 44px)); z-index: 50; background: var(--surface); transition: box-shadow .2s; }
+.site-header.is-stuck { box-shadow: 0 6px 24px rgba(20, 20, 43, .08); }
+.site-header .nav { box-shadow: inset 0 -1px 0 var(--line); transition: box-shadow .2s; } /* lijntje onder het menu, enkel helemaal bovenaan */
+.site-header.is-stuck .nav { box-shadow: none; }
+.topbar { background: var(--lavender); font-size: 15px; }
+.topbar .wrap { display: flex; justify-content: flex-end; gap: var(--s4); padding-block: 10px; }
+.topbar a, .topbar span { text-decoration: none; color: var(--text); display: inline-flex; align-items: center; gap: var(--s1); }
+.topbar a:hover { color: var(--primary); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.dot.y { background: var(--yellow); } .dot.r { background: var(--red); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 26px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.brand-mark { width: 30px; height: 30px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; }
+.brand-mark i { display: block; border-radius: 4px; }
+.brand-mark i:nth-child(1) { background: var(--primary); border-radius: 50% 4px 4px 4px; }
+.brand-mark i:nth-child(2) { background: var(--red); }
+.brand-mark i:nth-child(3) { background: var(--yellow); }
+.brand-mark i:nth-child(4) { background: var(--primary-deep); border-radius: 4px 4px 50% 4px; }
+.menu { display: flex; align-items: center; gap: var(--s4); list-style: none; margin: 0; padding: 0; }
+.menu a { text-decoration: none; color: var(--text); font-size: 17px; font-weight: 500; }
+.menu a:hover { color: var(--primary); }
+.nav-cta { padding: 14px 24px; font-size: 16px; }
+.menu-toggle { display: none; width: 48px; height: 48px; border-radius: 10px; border: 0; background: var(--primary); color: var(--on-dark); align-items: center; justify-content: center; }
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 20px; height: 2px; background: currentColor; position: relative; transition: transform .2s; }
+.menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+.menu-toggle span::before { top: -6px; } .menu-toggle span::after { top: 6px; }
+.menu-toggle[aria-expanded="true"] span { background: transparent; }
+.menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+@media (max-width: 991px) {
+  .topbar { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .menu { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0;
+          background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 16px 32px rgba(20, 20, 43, .10);
+          padding: var(--s2) max(16px, env(safe-area-inset-right, 0px)) var(--s3) max(16px, env(safe-area-inset-left, 0px)); }
+  .menu[hidden] { display: none !important; }
+  .menu a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav .wrap { position: relative; }
+  .nav-cta.desktop { display: none; }
+}
+@media (min-width: 992px) { .menu[hidden] { display: flex !important; } .menu .mobile-only { display: none; } }
+
+/* Dropdown "Adverteren" */
+.has-drop { position: relative; }
+.drop-toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer;
+               font: 500 17px/1.65 var(--font); color: var(--text); }
+.drop-toggle:hover, .has-drop.open .drop-toggle { color: var(--primary); }
+.drop-toggle .caret { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.has-drop.open .caret { transform: translateY(1px) rotate(-135deg); }
+.drop { position: absolute; top: calc(100% + 18px); left: 50%; transform: translate(-50%, 8px); width: 380px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 48px rgba(20, 20, 43, .14); padding: var(--s1);
+        opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility 0s .18s; list-style: none; margin: 0; z-index: 60; }
+.drop::before { content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px; } /* hover-brug naar het menu */
+.has-drop.open .drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .18s, transform .18s; }
+.drop a { display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; align-items: center; padding: 12px; border-radius: 12px; text-decoration: none; }
+.drop a:hover, .drop a:focus-visible { background: var(--tint); }
+.drop img { grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 12px; background: var(--tint); }
+.drop a:hover img { background: var(--lavender); }
+.drop .t { color: var(--ink); font-weight: 600; font-size: 16px; line-height: 1.3; }
+.drop .d { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.drop .all { display: block; margin-top: 4px; padding: 12px; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; color: var(--primary); font-weight: 500; font-size: 15px; }
+@media (hover: hover) and (min-width: 992px) { .has-drop:hover .drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .18s, transform .18s; } .has-drop:hover .caret { transform: translateY(1px) rotate(-135deg); } }
+@media (max-width: 991px) {
+  .drop-toggle { width: 100%; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .drop { position: static; transform: none; width: auto; border: 0; box-shadow: none; padding: 4px 0 8px; display: none; opacity: 1; visibility: visible; transition: none; }
+  .drop::before { display: none; }
+  .has-drop.open .drop { display: block; transform: none; }
+  .menu .drop a { border-bottom: 0; padding: 10px 8px; }
+}
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding-block: var(--s12); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--s8); align-items: center; }
+.hero h1 .fixed { display: block; }
+.ticker { display: block; height: 1.25em; overflow: hidden; color: var(--primary); }
+.ticker-track { display: block; animation: ticker 8.4s ease-in-out infinite; }
+.ticker-track span { display: block; height: 1.25em; line-height: 1.25em; }
+@keyframes ticker {
+  0%, 14.3% { transform: translateY(0); }
+  25%, 39.3% { transform: translateY(-1.25em); }
+  50%, 64.3% { transform: translateY(-2.5em); }
+  75%, 89.3% { transform: translateY(-3.75em); }
+  100% { transform: translateY(-5em); }
+}
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+.hero .lead { margin-top: var(--s3); }
+.hero .btn-row { margin-top: var(--s5); }
+.hero-visual { position: relative; justify-self: end; width: min(100%, 520px); aspect-ratio: 520 / 500; }
+/* Blauw vlak: loopt binnen de hero van boven tot onder en tot de rechterrand (de hero knipt het af) */
+.hero-visual::before { content: ""; position: absolute; left: 36%; right: -100vw; top: -100vh; bottom: -100vh; background: var(--primary); z-index: 0; }
+.hero-visual .q1 { position: absolute; right: -4%; top: 18%; width: 30%; aspect-ratio: 1; background: var(--red); border-radius: 100% 0 0 0; z-index: 0; }
+.hero-visual .q2 { position: absolute; right: -4%; top: calc(18% + 30%); width: 30%; aspect-ratio: 1; background: var(--primary-deep); border-radius: 0 0 0 100%; z-index: 0; }
+.hero-visual .dash { position: absolute; left: 12%; top: 4%; width: 72%; border-radius: 20px; box-shadow: var(--shadow-hover); z-index: 1; background: #fff; }
+.hero-visual .team-card { position: absolute; left: 3%; top: 57%; width: 52%; z-index: 2; background: var(--surface); border-radius: 18px;
+  box-shadow: var(--shadow-hover); padding: clamp(12px, 1.6vw, 20px); display: grid; gap: clamp(10px, 1.2vw, 14px); }
+.team-label { font-size: clamp(11px, 1vw, 13px); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.member { display: flex; align-items: center; gap: clamp(10px, 1vw, 14px); min-width: 0; }
+.member img { width: clamp(44px, 4.6vw, 64px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 18%; flex: none; }
+.member img.ring-pink { background: #ffe0e0; box-shadow: 0 0 0 4px #ffe0e0; }
+.member img.ring-yellow { background: #fff3c4; box-shadow: 0 0 0 4px #fff3c4; }
+.member span { display: flex; flex-direction: column; min-width: 0; font-size: clamp(12px, 1.1vw, 15px); line-height: 1.3; color: var(--muted); }
+.member strong { color: var(--ink); font-weight: 600; font-size: clamp(14px, 1.3vw, 18px); }
+.hero-checks { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 10px var(--s5); }
+.hero-checks li { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.4; }
+.hero-checks li::before { content: ""; flex: none; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3aff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat; }
+@media (max-width: 560px) { .hero-checks { grid-template-columns: 1fr; } }
+/* Logobalk: apart blok onder de hero, gescheiden door een fijne lijn */
+.platforms-band { border-top: 1px solid var(--line); padding-block: var(--s6); }
+.platforms { display: flex; flex-direction: column; align-items: center; gap: var(--s3); text-align: center; }
+.platforms .label { color: var(--logo-grey); font-weight: 500; font-size: 16px; }
+.platforms ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3) var(--s8); list-style: none; margin: 0; padding: 0; }
+@media (max-width: 991px) {
+  .hero { padding-block: var(--s8); }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { justify-self: start; width: min(100%, 440px); margin-top: var(--s2); }
+  .hero-visual::before { left: 30%; top: 20%; }
+}
+@media (max-width: 479px) {
+  .platforms ul { gap: var(--s3) var(--s4); }
+  .platforms .lg { zoom: .85; }
+}
+
+/* Logo's: gelijke visuele grootte (zelfde oppervlak, gecorrigeerd voor gewicht)
+   en optisch op één lijn (gecentreerd op de kern van de letters, niet op de randen). */
+.lg-logo-google { height: 32.1px; width: 97.1px; transform: translateY(-0.8px); }
+.lg-logo-facebook { height: 22.5px; width: 113.4px; transform: translateY(-3.5px); }
+.lg-logo-instagram { height: 30.7px; width: 107.7px; transform: translateY(1.6px); }
+.lg-logo-linkedin { height: 26.0px; width: 97.8px; transform: translateY(0.0px); }
+.lg-logo-youtube { height: 22.5px; width: 100.0px; transform: translateY(0.2px); }
+.lg-logo-ai { height: 30px; width: 72px; transform: translateY(-1px); }
+.lg-client-geothermics { height: 18.4px; width: 180.7px; transform: translateY(-2.4px); }
+.lg-client-gerechtsdeurwaarders { height: 25.0px; width: 151.6px; transform: translateY(0.1px); }
+.lg-client-iba { height: 34px; width: 88px; } /* 18/11: iba-icoon + "Benelux" (Barlow, omgezet naar paden) */
+.q-card .lg-client-gerechtsdeurwaarders { height: 28.75px; width: 174.3px; } /* 18/11: +15% in reviews */
+.lg-client-roodsnor { height: 40px; width: 76px; }
+.lg-client-stamgast { height: 26px; width: 175.5px; } /* 26/11: Stamgast Boombeheer, grijs */
+.lg { max-width: 100%; object-fit: contain; }
+
+/* Herkenbaar: klassieke FAQ (2/3) + oproep (1/3) */
+.pains { background: var(--lavender); }
+/* 12-koloms raster met dezelfde gap als diensten (4 kol.) en reviews (3 kol.) => lijnen vallen samen */
+.pains-grid { --faq-span: 6; --cta-span: 6; /* was 5/7 tot 03/11 */ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); align-items: stretch; }
+.pains-head { grid-column: span var(--faq-span); }
+.pain-cta { grid-column: span var(--cta-span); }
+.pains-head h2 { max-width: 18em; }
+.pains-head .hint { margin-top: var(--s2); font-size: 16px; color: var(--muted); }
+.pains-head { display: flex; flex-direction: column; }
+.pain-list { flex: 1; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s5) var(--s4) var(--s1); display: flex; flex-direction: column; }
+.pain-list h2 { font-size: clamp(26px, 2.6vw, 34px); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.pain-list h2 + .pain-item { border-top: 0; }
+.pain-item + .pain-item { border-top: 1px solid var(--line); }
+.pain-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--s3); padding: 22px 0; }
+.pain-item summary::-webkit-details-marker { display: none; }
+.pain-item summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 8px; }
+.pain-item h3 { flex: 1; font-size: 20px; font-weight: 400; color: var(--text); transition: color .2s; }
+.pain-item summary:hover h3 { color: var(--primary); }
+.mark { flex: none; width: 14px; height: 14px; }
+.mark.circle { border-radius: 50%; background: var(--yellow); }
+.mark.quarter { border-radius: 100% 0 0 0; background: var(--red); }
+.mark.square { border-radius: 3px; background: var(--primary); }
+.pm { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--lavender); color: var(--primary); position: relative; transition: background-color .2s; }
+.pm::before, .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+.pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s; }
+.pain-item[open] .pm { background: var(--primary); color: var(--on-dark); }
+.pain-item[open] .pm::after { transform: translate(-50%, -50%) rotate(0deg); }
+.pain-item summary:hover .pm { background: var(--primary); color: var(--on-dark); }
+.pain-item .answer { padding: 0 56px 24px 38px; font-size: 17px; }
+.pain-item .answer { margin: 0 56px 24px 38px; padding: 16px 20px; background: #f3f5ff; border-radius: 16px; } /* optie B: lavendel kader */
+.pain-item .answer b { display: flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 600; font-size: 15px; line-height: 1.5; margin-bottom: 4px; }
+.pain-item .answer b::before { content: ""; flex: none; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3aff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.pain-item .answer p { font-size: 16px; line-height: 1.6; }
+.pain-cta { border-radius: var(--radius); overflow: hidden; position: relative; min-height: 420px; box-shadow: var(--shadow); isolation: isolate; }
+.pain-cta .photo { position: absolute; inset: 0; }
+.pain-cta .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.pain-cta .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,20,43,.45), rgba(20,20,43,0) 40%); }
+.pain-cta .deco { position: absolute; left: 0; top: 0; width: 96px; height: 96px; background: var(--red); border-radius: 0 0 100% 0; z-index: 1; }
+.pain-cta .deco::after { content: ""; position: absolute; left: 0; top: 96px; width: 48px; height: 48px; background: var(--yellow); border-radius: 0 0 48px 0; }
+.btn-accent { position: absolute; right: var(--s4); bottom: var(--s4); z-index: 2; background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-weight: 600;
+  padding: 10px 10px 10px 26px; gap: var(--s2); border-radius: 999px; box-shadow: 0 12px 28px rgba(20,20,43,.3); }
+.btn-accent .arr { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--yellow); display: grid; place-items: center; transition: transform .2s ease; }
+.btn-accent:hover { transform: translateY(-2px); background: #ffe033; border-color: #ffe033; }
+.btn-accent:hover .arr { transform: translateX(3px); }
+:root { interpolate-size: allow-keywords; }
+.pain-item::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; }
+.pain-item[open]::details-content { height: auto; }
+@media (prefers-reduced-motion: reduce) { .pain-item::details-content { transition: none; } }
+@media (max-width: 900px) { .pains-grid { grid-template-columns: 1fr; } .pains-head, .pain-cta { grid-column: auto; } .pain-cta { min-height: 0; aspect-ratio: 4 / 3; } }
+@media (max-width: 479px) { .pain-list { padding: var(--s4) var(--s3) var(--s1); } .pain-item h3 { font-size: 18px; } .pain-item .answer { margin: 0 0 22px 0; } .pain-cta .btn-accent { right: var(--s2); bottom: var(--s2); padding: 6px 6px 6px 18px; font-size: 15px; } .btn-accent .arr { width: 34px; height: 34px; } .pain-cta .deco { width: 64px; height: 64px; } .pain-cta .deco::after { top: 64px; width: 32px; height: 32px; } }
+
+/* Herkenbaar versie B: drie herkenbare zinnen als kaarten */
+.pains-b .section-head { max-width: 760px; }
+.pb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.pb-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s5) var(--s4); display: flex; flex-direction: column; gap: var(--s2); }
+.pb-card .mark { margin-bottom: 4px; }
+.pb-card h3 { font-size: 22px; line-height: 1.3; }
+.pb-card p { font-size: 17px; line-height: 1.6; }
+.pb-card b { color: var(--primary); font-weight: 600; }
+@media (max-width: 991px) { .pb-grid { grid-template-columns: 1fr; max-width: 640px; } }
+
+/* Diensten: compacte tegels, 2 rijen van 3 */
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.service { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "icon title title" "desc desc arrow"; grid-template-rows: auto 1fr;
+  gap: var(--s2) var(--s2); align-items: center; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  text-decoration: none; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
+.service .icon { grid-area: icon; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; }
+.service .icon img { width: 100%; height: 100%; display: block; }
+.service h3 { grid-area: title; font-size: 21px; }
+.service p { grid-area: desc; font-size: 16px; line-height: 1.6; align-self: end; min-height: 3.2em; padding-right: var(--s1); text-wrap: balance; }
+.service .arrow { grid-area: arrow; justify-self: end; align-self: end; width: 32px; height: 32px; margin-bottom: 3px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--lavender); color: var(--primary); transition: background .2s, color .2s, transform .2s; }
+.service .arrow svg { width: 14px; height: 14px; stroke-width: 3.2; }
+.service:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.service:hover .arrow { background: var(--primary); color: #fff; transform: translateX(3px); }
+.service.dark { background: var(--primary-deep); border-color: var(--primary-deep); position: relative; overflow: hidden; isolation: isolate; }
+.service.dark::after { content: ""; position: absolute; right: -36px; top: -36px; width: 96px; height: 96px; border-radius: 50%; background: var(--yellow); z-index: -1; }
+.service.dark h3 { color: #fff; }
+.service.dark p { color: var(--on-dark-soft); }
+.service.dark .arrow, .service.dark:hover .arrow { background: var(--yellow); color: var(--ink); }
+@media (max-width: 1100px) { .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .service-grid { grid-template-columns: 1fr; } .service { padding: var(--s3); } .service-grid { grid-auto-rows: auto; } }
+
+/* Aanpak */
+.approach { background: var(--tint); }
+.approach-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s12); align-items: center; }
+.approach-row + .approach-row { margin-top: var(--s12); }
+.approach-row.flip .media { order: 2; }
+.approach .media { position: relative; }
+.approach .media img { border-radius: var(--radius); width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: var(--shadow-hover); position: relative; z-index: 1; }
+.approach .media::before { content: ""; position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); left: -8%; top: -8%; z-index: 0; }
+.approach-row.flip .media::before { background: var(--lavender); left: auto; right: -8%; top: auto; bottom: -8%; }
+.approach .copy p { font-size: 18px; }
+.approach .copy p + p { margin-top: var(--s2); }
+.approach .copy h2 { margin-bottom: var(--s3); }
+/* Meten wat telt: tekst links, genummerde kaarten rechts */
+.measure-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); counter-reset: none; }
+.measure-list li { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s4); display: grid; grid-template-columns: 48px 1fr; gap: var(--s2); align-items: start; }
+.measure-list .nr { color: var(--primary); font-weight: 700; font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.measure-list h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.measure-list p { font-size: 16px; line-height: 1.6; margin-top: 4px; }
+.measure-list li:nth-child(1) .nr { color: var(--primary); }
+@media (max-width: 479px) { .measure-list li { grid-template-columns: 1fr; gap: 6px; padding: var(--s3); } }
+@media (max-width: 900px) {
+  .approach-row { grid-template-columns: 1fr; gap: var(--s5); }
+  .approach-row.flip .media { order: 0; }
+  .approach .media { max-width: 480px; }
+  .approach-row + .approach-row { margin-top: var(--s8); }
+}
+
+/* Meten wat telt: optie 2 (tekst + raster 2x2), sinds 03/11 */
+.approach-row.m2 { grid-template-columns: 5fr 7fr; gap: 72px; }
+@media (max-width: 900px) { .approach-row.m2 { grid-template-columns: 1fr; gap: var(--s5); } }
+@media (max-width: 600px) { .m2-grid { grid-template-columns: 1fr; } }
+.m2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.m2-grid article { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.m2-grid .nr { color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+.m2-grid p { font-size: 16px; line-height: 1.6; margin: 0; } /* 26/11: was 15px, nu gelijk met de andere lopende tekst */
+.m2-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+.m2-ic { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex: none; }
+.m2-ic svg { width: 100%; height: 100%; display: block; }
+.m2-grid .nr { display: block; font-size: 20px; line-height: 1; color: #b8bad0; }
+@media (min-width: 601px) { .m2-grid article:nth-child(even) { transform: translateY(38px); } .approach-row.m2 { padding-bottom: 38px; } } /* rechterkolom 38px lager, speelser */
+.m2-grid h3 { font-size: 19px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+
+/* Knop met avatar + groen bolletje (Plan een afspraak) */
+.btn-avatar { padding: 8px 28px 8px 8px; gap: 14px; } /* zelfde afronding als de andere knoppen (10px) */
+.btn-avatar .av { position: relative; flex: none; width: 44px; height: 44px; }
+.btn-avatar .av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid rgba(255,255,255,.85); display: block; }
+.btn-avatar .av::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: #22c55e; border: 2px solid var(--primary); transition: border-color .2s; }
+.btn-avatar:hover .av::after { border-color: var(--primary-dark); }
+.nav-cta.btn-avatar { padding: 5px 20px 5px 5px; gap: 10px; border-radius: 999px; } /* in het menu volledig afgerond */
+.nav-cta.btn-avatar .av { width: 36px; height: 36px; }
+.nav-cta.btn-avatar .av::after { width: 11px; height: 11px; }
+/* Twee gezichten: één foto van ons aan het werk */
+.duo-photos.single { grid-template-columns: 1fr; }
+.duo-photos.single .person img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
+/* Testimonials */
+.quotes { background: var(--primary-dark); position: relative; overflow: hidden; }
+.quotes::before { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: var(--primary); right: -120px; top: -140px; }
+.quotes::after { content: ""; position: absolute; width: 220px; height: 220px; background: var(--red); left: -110px; bottom: -110px; border-radius: 50%; }
+.quotes .wrap { position: relative; z-index: 1; }
+.quotes .eyebrow { color: var(--yellow); }
+.quotes h2 { color: var(--on-dark); }
+.quotes-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s4); margin-bottom: var(--s6); flex-wrap: wrap; }
+.nav-btns { display: flex; gap: 10px; }
+.nb { width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: var(--surface); color: var(--primary); transition: background .2s, color .2s, opacity .2s; }
+.nb svg { width: 18px; height: 18px; }
+.nb:hover { background: var(--yellow); color: var(--ink); }
+.nb:disabled { opacity: .35; cursor: default; background: var(--surface); color: var(--primary); }
+/* kaarten 20% breder dan 1/3; de rij loopt rechts tot de rand van het scherm */
+.q-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--s3)) / 3 * 1.2); gap: var(--s3); overflow-x: auto;
+  margin-right: calc(50% - 50vw); padding-right: calc(50vw - 50%); scroll-padding-left: 0;
+  scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-x: contain; }
+.q-track::-webkit-scrollbar { display: none; }
+.q-card { scroll-snap-align: start; background: var(--surface); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; margin: 0; }
+.q-card .ph { position: relative; aspect-ratio: 5 / 2; overflow: hidden; }
+.q-card .ph img { width: 100%; height: 100%; object-fit: cover; }
+.q-card .sector { position: absolute; left: var(--s3); top: var(--s3); background: rgba(255,255,255,.92); color: var(--ink); font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.q-card .bd { padding: var(--s4); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; gap: var(--s2) 14px; flex: 1; }
+.q-card .mk { grid-column: 1; grid-row: 1; color: var(--yellow); padding-top: 5px; }
+.q-card .mk svg { display: block; width: 28px; height: 21px; }
+.q-card h3 { grid-column: 2; grid-row: 1; font-size: 22px; line-height: 1.3; }
+.q-card blockquote { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 16px; line-height: 1.6; }
+.q-card figcaption { grid-column: 1 / -1; grid-row: 3; align-self: end; margin-top: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.q-card figcaption strong { color: var(--ink); font-weight: 600; font-size: 17px; }
+.q-card figcaption img { opacity: .75; object-position: right; }
+.q-card .logo-ph { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.q-dots { display: flex; gap: 8px; justify-content: center; margin-top: var(--s4); }
+.q-dots button { width: 10px; height: 10px; border-radius: 999px; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; transition: width .25s, background .25s; }
+.q-dots button[aria-current="true"] { width: 28px; background: var(--yellow); }
+@media (max-width: 991px) { .q-track { grid-auto-columns: calc((100% - var(--s3)) / 2 * 1.1); } }
+@media (max-width: 640px) { .q-track { grid-auto-columns: 86%; } .q-card .bd { padding: var(--s3); gap: var(--s2) 12px; } .q-card .mk svg { width: 24px; height: 18px; } }
+
+/* Duo: Kato & Ruben */
+.duo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); align-items: center; }
+.duo-photos { grid-column: span 6; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); position: relative; isolation: isolate; padding-bottom: var(--s6); }
+.duo-photos::before { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: var(--yellow); left: -40px; top: -40px; z-index: -1; }
+.duo-photos::after { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 100% 0 0 0; background: var(--red); right: -48px; bottom: -40px; z-index: -1; }
+@media (max-width: 640px) { .duo-photos::after { width: 96px; height: 96px; right: -16px; bottom: -28px; } }
+.person { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-hover); }
+.person:nth-child(2) { transform: translateY(var(--s6)); }
+.person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; display: block; }
+.person figcaption { padding: var(--s2) var(--s3) var(--s3); display: grid; gap: 2px; }
+.person strong { color: var(--ink); font-size: 20px; font-weight: 600; }
+.person span { font-size: 15px; color: var(--muted); }
+.duo-copy { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: var(--s3); }
+.duo-copy .eyebrow { margin: 0; }
+.duo-copy .btn-row { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s2); }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+.checks li { display: flex; gap: 14px; align-items: flex-start; }
+.checks li b { color: var(--ink); font-weight: 600; display: block; }
+.checks li::before { content: ""; flex: none; width: 26px; height: 26px; border-radius: 50%; margin-top: 1px;
+  background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 15px no-repeat; }
+@media (max-width: 991px) { .duo-grid { grid-template-columns: 1fr; gap: var(--s8); } .duo-photos, .duo-copy { grid-column: auto; } .duo-photos { max-width: 560px; } }
+@media (max-width: 479px) { .duo-photos { gap: var(--s2); } .person figcaption { padding: 12px 14px 16px; } .person strong { font-size: 17px; } .person span { font-size: 13px; } }
+
+/* Adviesgesprek als aparte banner */
+.call-section { padding-top: 0; }
+.call { background: var(--primary); color: var(--on-dark-soft); border-radius: var(--radius); padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; position: relative; overflow: hidden; isolation: isolate; }
+.call::after { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 56px solid var(--primary-dark); right: -120px; top: -140px; z-index: -1; }
+.call-text { display: flex; flex-direction: column; justify-content: center; gap: var(--s3); padding: var(--s8); }
+.call h2 { color: var(--on-dark); }
+.call .duration { display: inline-flex; align-items: center; gap: 10px; color: var(--on-dark); font-weight: 500; }
+.call .duration::before { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--yellow); box-shadow: inset 0 0 0 4px var(--primary); background: var(--yellow); }
+.call .btn-row { margin-top: var(--s1); }
+/* Foto vult de volledige rechterhelft van het kader (sinds 03/11) */
+.call-visual { position: relative; min-height: 360px; }
+.call-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 25%; display: block; }
+@media (max-width: 991px) { .call { grid-template-columns: 1fr; } .call-text { padding: var(--s5) var(--s4); } .call-visual { min-height: 0; aspect-ratio: 4 / 3; order: -1; } }
+
+/* FAQ als chat */
+.faq { background: var(--tint); }
+.faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); align-items: stretch; }
+.faq-intro { grid-column: 1 / span 6; padding-right: var(--s4); display: flex; flex-direction: column; gap: var(--s3); }
+.faq-intro .eyebrow { margin: 0; }
+/* vragen als doorlopend tekstblok (optie 4) */
+.chips { display: flex; flex-direction: column; align-items: stretch; margin-top: var(--s1); }
+.chips button { font: 500 20px/1.35 var(--font); background: transparent; border: 0; border-radius: 0; color: var(--muted); padding: 18px 4px; cursor: pointer; text-align: left;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--s2); box-shadow: inset 0 -1px 0 var(--line); transition: color .2s; }
+.chips button:first-child { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
+.chips button::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: .35; transition: opacity .2s, transform .2s; }
+.chips button:hover { color: var(--ink); }
+.chips button[aria-pressed="true"] { color: var(--primary); font-weight: 600; }
+.chips button[aria-pressed="true"]::after { opacity: 1; transform: translateX(3px) rotate(45deg); }
+.chat { grid-column: 7 / span 6; background: var(--lavender); border-radius: 28px; padding: var(--s3); display: flex; flex-direction: column; gap: var(--s2); }
+.chat-top { display: flex; align-items: center; gap: 12px; padding: 4px 4px var(--s2); border-bottom: 1px solid rgba(74, 58, 255, .12); }
+.chat-top .avs { display: flex; }
+.chat-top .avs img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--lavender); }
+.chat-top .avs img + img { margin-left: -10px; }
+.chat-top strong { color: var(--ink); font-weight: 600; font-size: 16px; display: block; line-height: 1.2; }
+.chat-top span { font-size: 13px; color: var(--muted); }
+.chat-log { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s1); scrollbar-width: none; } /* geen flitsende scrollbalk tijdens de animatie; lange antwoorden blijven scrollbaar */
+.chat-log::-webkit-scrollbar { display: none; }
+.chat-log > :first-child { margin-top: auto; }
+/* desktop: kader volgt de hoogte van de vragenkolom, niet van het antwoord */
+@media (min-width: 901px) { .chat { height: 0; min-height: 100%; } }
+@media (min-width: 901px) and (max-width: 1199px) { .bub { max-width: 92%; font-size: 15px; } .bub-row .bub { max-width: none; } .chat { gap: var(--s1); } .chat-log { gap: 12px; padding: 4px; } .chat-top { padding-bottom: 12px; } }
+.bub { max-width: 82%; padding: 13px 17px; border-radius: 20px; font-size: 16px; line-height: 1.5; animation: pop .35s ease both; }
+.bub.me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 6px; }
+.bub-row { display: flex; gap: 10px; align-items: flex-end; animation: pop .35s ease .3s both; }
+.bub-row img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+.bub.them { background: var(--surface); color: var(--ink); border-bottom-left-radius: 6px; box-shadow: var(--shadow); }
+.bub.them small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 2px; font-weight: 600; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bub, .bub-row { animation: none; } }
+/* WhatsApp-knop onder de vragen */
+.wa { display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; margin-top: var(--s2); padding: 10px 20px 10px 10px; border-radius: 999px; background: #25d366; color: #0b3d1f; text-decoration: none; font-size: 16px; transition: transform .2s, box-shadow .2s; }
+.wa svg { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: #fff; color: #128c4a; flex: none; }
+.wa b { font-weight: 600; }
+.wa:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37, 211, 102, .3); }
+.chat-logo { width: 40px; height: 40px; border-radius: 12px; background: var(--surface); display: grid; place-items: center; box-shadow: var(--shadow); }
+.chat-logo .brand-mark { width: 24px; height: 24px; gap: 2px; }
+@media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: var(--s5); } .faq-intro, .chat { grid-column: auto; } .faq-intro { padding-right: 0; } .chips button { font-size: 18px; padding: 16px 2px; } .chat { min-height: 400px; } }
+@media (max-width: 479px) { .chat { padding: var(--s2); border-radius: 22px; } .wa { font-size: 15px; } .bub { max-width: 90%; } }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); align-items: stretch; }
+.contact-head { margin-bottom: var(--s4); padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+.contact-head .eyebrow { margin-bottom: var(--s2); }
+.contact-head p { margin-top: var(--s2); max-width: 34em; }
+.contact-grid .form-card { grid-column: 1 / span 7; }
+.contact-blue { grid-column: 8 / span 5; background: var(--primary); color: var(--on-dark-soft); border-radius: var(--radius); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); position: relative; overflow: hidden; isolation: isolate; }
+.contact-blue::after { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; border: 44px solid var(--primary-dark); right: -110px; top: -110px; z-index: -1; }
+.contact-blue .top { display: flex; align-items: center; gap: var(--s2); }
+.contact-blue .who { display: flex; flex: none; }
+.contact-blue .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); }
+.contact-blue .who img + img { margin-left: -14px; }
+.contact-blue h3 { color: var(--on-dark); font-size: 22px; line-height: 1.25; }
+.contact-blue > p { margin: 0; font-size: 16px; }
+.cb-shot { width: 100%; border-radius: 16px; box-shadow: 0 16px 36px rgba(0, 0, 0, .25); margin: auto 0; }
+.ways { display: grid; gap: 10px; margin-top: auto; }
+@media (max-width: 991px) { .cb-shot { display: none; } }
+.way { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, .1); color: var(--on-dark); text-decoration: none; transition: background .2s; }
+.way:hover { background: rgba(255, 255, 255, .18); }
+.way .ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--primary); }
+.way .ic svg { width: 18px; height: 18px; }
+.way span { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.way b { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.way small { font-size: 14px; color: var(--on-dark-soft); }
+.way-vc .ic { background: var(--yellow); color: var(--ink); }
+.way-wa .ic { background: #25d366; color: #0b3d1f; }
+.way::after { content: ""; flex: none; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: .6; }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s6); box-shadow: var(--shadow-hover); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.field { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { color: var(--ink); font-weight: 500; font-size: 16px; }
+.field input, .field select, .field textarea { font: 400 17px/1.4 var(--font); color: var(--ink); background: var(--tint); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 100%; }
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(74, 58, 255, .15); }
+.form .btn { grid-column: 1 / -1; width: 100%; }
+.form-done { grid-column: 1 / -1; background: var(--lavender); color: var(--ink); border-radius: 10px; padding: var(--s2); font-weight: 500; }
+@media (max-width: 991px) { .contact-grid { grid-template-columns: 1fr; gap: var(--s4); } .contact-grid .form-card, .contact-blue { grid-column: auto; } .contact-blue { padding: var(--s4) var(--s3); } }
+@media (max-width: 560px) { .form { grid-template-columns: 1fr; } .form-card { padding: var(--s4) var(--s3); } }
+
+
+/* 04/11: knoppen met pijl / vliegertje, compacter formulier */
+.btn-go .go, .btn-send .plane { flex: none; transition: transform .25s ease; }
+.btn-go:hover .go { transform: translateX(4px); }
+.btn-send { gap: 12px; }
+.btn-send:hover .plane { transform: translate(3px, -3px) rotate(-6deg); }
+.btn-send.sent .plane { animation: fly .9s ease; }
+@keyframes fly { 0% { transform: none; } 45% { transform: translate(60px, -40px) rotate(-12deg); opacity: 0; } 55% { transform: translate(-30px, 20px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .btn-send.sent .plane { animation: none; } }
+.form-card { padding: var(--s5); }
+.contact-head { margin-bottom: var(--s3); padding-bottom: var(--s3); }
+.form { gap: var(--s2) var(--s3); }
+.field { gap: 6px; }
+.field label { font-size: 15px; }
+.field input, .field select, .field textarea { padding: 12px 14px; font-size: 16px; }
+.field textarea { min-height: 100px; }
+@media (max-width: 560px) { .form-card { padding: var(--s4) var(--s3); } }
+
+/* Contact rechts: videocall bovenaan (09/11) */
+.contact-blue h3 { font-size: 26px; }
+.contact-blue .vc-photo { margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) 0; aspect-ratio: 16 / 9; overflow: hidden; }
+.contact-blue .vc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 25%; display: block; }
+.contact-blue .btn-light.btn-avatar .av::after { border-color: var(--surface); }
+.contact-blue .btn-light.btn-avatar:hover .av::after { border-color: var(--tint); }
+.ways.compact { gap: 8px; padding-top: var(--s3); border-top: 1px solid rgba(255, 255, 255, .18); }
+.ways-label { font-size: 14px; color: var(--on-dark-soft); margin-bottom: 2px; }
+.ways.compact .way { padding: 10px 14px; gap: 12px; }
+.ways.compact .way .ic { width: 34px; height: 34px; }
+.ways.compact .way .ic svg { width: 16px; height: 16px; }
+.ways.compact .way b { font-size: 15px; }
+.ways.compact .way small { font-size: 13px; }
+@media (max-width: 991px) { .contact-blue .vc-photo { margin: calc(-1 * var(--s4)) calc(-1 * var(--s3)) 0; } }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); padding-block: var(--s8) var(--s5); font-size: 16px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: var(--s5); }
+.footer h4 { margin: 0 0 var(--s2); color: var(--ink); font-size: 16px; font-weight: 600; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer a { text-decoration: none; color: var(--text); }
+.footer a:hover { color: var(--primary); }
+.footer address { font-style: normal; margin-top: var(--s2); }
+.footer-bottom { margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 479px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* Beelden laden: lichtgrijze placeholder + zachte fade-in (09/11) */
+img.lz-wait { opacity: 0; }
+img.lz-in { animation: lzIn .45s ease both; }
+@keyframes lzIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { img.lz-in { animation: none; } }
+
+/* Menu Adverteren: zes diensten in twee kolommen + afspraakknop (optie 1, 10/11) */
+.drop { width: 720px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 2px 8px; }
+.drop a { grid-template-columns: 44px 1fr; }
+.drop .t .new { display: inline-block; margin-left: 8px; background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; vertical-align: 2px; line-height: 1.4; }
+.drop .drop-foot { grid-column: 1 / -1; grid-row: 4; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 8px; padding: 14px 12px 4px; border-top: 1px solid var(--line); }
+.drop .drop-foot span { color: var(--muted); font-size: 15px; }
+.drop .drop-foot a.drop-cta { display: inline-flex; grid-template-columns: none; align-items: center; gap: 10px; padding: 5px 18px 5px 5px; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 500; font-size: 15px; line-height: 1.2; transition: background .2s; }
+.drop .drop-foot a.drop-cta:hover { background: var(--primary-dark); }
+.drop-cta .av { position: relative; flex: none; width: 34px; height: 34px; }
+.drop-cta .av img { grid-row: auto; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid rgba(255,255,255,.85); background: none; display: block; }
+.drop-cta .av::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid var(--primary); }
+@media (max-width: 991px) { .drop { width: auto; grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; padding: 4px 0 8px; } .has-drop.open .drop { display: grid; } .drop .drop-foot { display: none; } }
+
+/* Menu Adverteren: tekstgroottes in lijn met de site (10/11) */
+.drop { width: 760px; }
+.drop .t { font-size: 17px; }
+.drop .d { font-size: 15px; font-weight: 400; line-height: 1.6; }
+.drop .drop-foot span { font-size: 16px; }
+.drop .drop-foot a.drop-cta { font-size: 16px; }
+@media (max-width: 991px) { .drop { width: auto; } }
+
+/* 23/11: twee wegen — videocall of bericht */
+.btn-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-weight: 600; }
+.btn-yellow:hover { background: #ffe033; border-color: #ffe033; transform: translateY(-2px); }
+.btn-outline-light { background: transparent; color: var(--on-dark); border-color: var(--on-dark); }
+.btn-outline-light:hover { background: var(--surface); color: var(--primary); border-color: var(--surface); transform: translateY(-2px); }
+.btn .ico { width: 20px; height: 20px; flex: none; }
+.contact-blue .way.way-vc { background: var(--yellow); color: var(--ink); }
+.contact-blue .way.way-vc .ic { background: var(--ink); color: var(--yellow); }
+.contact-blue .way.way-vc b { color: var(--ink); }
+.contact-blue .way.way-vc small { color: #3a3a55; }
+.contact-blue .way.way-vc:hover { background: #ffe033; }
+
+/* 23/11: contactblok zoals advertentiepagina's */
+.cb-usp { list-style: none; margin: 0; padding: var(--s3) 0; border-top: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.18); display: grid; gap: 12px; }
+.cb-usp li { display: flex; align-items: center; gap: 12px; color: var(--on-dark); font-size: 16px; font-weight: 500; line-height: 1.35; }
+.cb-usp li::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314142b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.contact-blue .ways { margin-top: auto; }
+
+/* 23/11: contactkader versie B6 (foto + blauwe overloop + vier knoppen) en compacter formulier */
+.cph { grid-column: 8 / span 5; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+.cph .cph-img { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: auto; transform: translateY(-50px); z-index: 0; display: block; max-width: none; }
+.cph .cph-tint { position: absolute; left: 0; right: 0; top: 0; height: 72%; background: var(--primary); mix-blend-mode: multiply; opacity: .15; z-index: 1; }
+.cph::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(74,58,255,0) 0%, rgba(74,58,255,0) 30%, rgba(74,58,255,.8) 52%, var(--primary) 66%, var(--primary) 100%); }
+.cph .cph-in { position: relative; z-index: 3; padding: var(--s4); display: flex; flex-direction: column; gap: 12px; }
+.cph h3 { color: #fff; font-size: 22px; line-height: 1.25; }
+.cph-acts { display: grid; gap: 10px; }
+.cph-acts a { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; text-decoration: none; color: #fff; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); transition: transform .2s, background .2s; }
+.cph-acts a:hover { transform: translateX(3px); background: rgba(255,255,255,.22); }
+.cph-acts a::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: .5; }
+.cph-acts i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--primary); }
+.cph-acts i svg { width: 17px; height: 17px; }
+.cph-acts .cph-wa i svg { width: 19px; height: 19px; }
+.cph-acts span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.cph-acts b { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.cph-acts small { font-size: 13px; opacity: .8; }
+.cph-acts a.cph-vc { background: var(--yellow); color: var(--ink); box-shadow: none; }
+.cph-acts a.cph-vc:hover { background: #ffe033; }
+.cph-acts a.cph-vc i { background: var(--ink); color: var(--yellow); }
+#contact .contact-grid { align-items: stretch; }
+#contact .form-card { padding: var(--s4); }
+#contact .contact-head { margin-bottom: var(--s2); padding-bottom: var(--s2); }
+#contact .contact-head h2 { font-size: 34px; }
+#contact .contact-head p { margin-top: 6px; font-size: 16px; }
+#contact .form { gap: 12px var(--s2); }
+#contact .field label { font-size: 14px; }
+#contact .field input, #contact .field select { padding-block: 11px; }
+#contact .field textarea { min-height: 84px; height: 84px; }
+#contact .form .btn { padding-block: 15px; }
+@media (max-width: 991px) { .cph { grid-column: auto; min-height: 540px; } #contact .contact-head h2 { font-size: 30px; } }
+
+
+
+/* 26/11: Content creatie valt op in het menu "Adverteren" (optie 7 + ruimte A) */
+.drop li.cc a { position: relative; overflow: hidden; background: var(--lavender); }
+.drop li.cc a::after { content: ""; position: absolute; right: -20px; top: -20px; width: 52px; height: 52px; border-radius: 50%; background: var(--yellow); pointer-events: none; }
+.drop li.cc img, .drop li.cc a:hover img { background: #fff; }
+.drop li.cc a:hover, .drop li.cc a:focus-visible { background: #dbe3ff; }
+@media (min-width: 992px) { .drop { gap: 10px 14px; } .drop .drop-foot { margin-top: 4px; } }
+</style>
+
+<header class="site-header" id="top">
+  <div class="topbar">
+    <div class="wrap">
+      <a href="tel:+32483082477"><span class="dot r"></span>0483/082.477</a>
+      <a href="mailto:info@studiorover.be"><span class="dot"></span>info@studiorover.be</a>
+      <span><span class="dot y"></span>Gent</span>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Hoofdmenu">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Wilko, naar de homepage"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Wilko</a>
+      <ul class="menu" id="menu" hidden>
+        <li><a href="over-ons.html">Over ons</a></li>
+        <li class="has-drop">
+          <button class="drop-toggle" type="button" aria-expanded="false" aria-controls="drop-ads">Adverteren <span class="caret" aria-hidden="true"></span></button>
+          <ul class="drop" id="drop-ads">
+            <li><a href="google-ads.html"><img src="img/icon-google.svg" alt=""><span class="t">Google Ads</span><span class="d">Gevonden worden op het moment dat je klant zoekt</span></a></li>
+            <li><a href="meta-ads.html"><img src="img/icon-meta.svg" alt=""><span class="t">Facebook &amp; Instagram</span><span class="d">Je doelpubliek bereiken in hun sociale media feed</span></a></li>
+            <li><a href="linkedin-ads.html"><img src="img/icon-linkedin.svg" alt=""><span class="t">LinkedIn-advertenties</span><span class="d">Direct aan tafel bij de B2B-decision-makers</span></a></li>
+            <li><a href="youtube-ads.html"><img src="img/icon-youtube.svg" alt=""><span class="t">YouTube-advertenties</span><span class="d">Je verhaal in beeld, nog vóór de video begint</span></a></li>
+            <li><a href="ai-ads.html"><img src="img/icon-ai.svg" alt=""><span class="t">AI-advertenties <span class="new">Nieuw</span></span><span class="d">Zichtbaar in de antwoorden van ChatGPT en Copilot</span></a></li>
+            <li class="cc"><a href="content-creatie.html"><img src="img/icon-content-menu.svg" alt=""><span class="t">Content creatie</span><span class="d">De beelden voor je advertenties maken we zelf</span></a></li>
+            <li class="drop-foot"><span>Twijfel je welk kanaal bij jou past?</span><a class="drop-cta" href="afspraak.html"><span class="av" aria-hidden="true"><img src="img/ruben.jpg" alt=""></span>Plan een afspraak</a></li>
+          </ul>
+        </li>
+        <li><a href="content-creatie.html">Content creatie</a></li>
+        <li class="mobile-only"><a href="afspraak.html">Plan een afspraak</a></li>
+      </ul>
+      <a class="btn btn-primary btn-avatar nav-cta desktop" href="afspraak.html"><span class="av" aria-hidden="true"><img src="img/ruben.jpg" alt=""></span>Plan een afspraak</a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu openen"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero: belofte + bewijs (platformen) -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Digital marketing studio</span>
+          <h1><span class="fixed">Kato &amp; Ruben beheren jouw advertenties voor</span>
+            <span class="ticker" aria-hidden="true"><span class="ticker-track"><span>meer klanten</span><span>meer leads</span><span>meer visibiliteit</span><span>meer verkoop</span><span>meer klanten</span></span></span>
+            <span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">meer klanten, leads, visibiliteit en verkoop</span>
+          </h1>
+          <p class="lead">Wilko zet sterke campagnes op voor kleine en grote bedrijven die online willen groeien.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-avatar" href="afspraak.html"><span class="av" aria-hidden="true"><img src="img/ruben.jpg" alt=""></span>Plan een afspraak</a>
+            <a class="btn btn-secondary btn-go" href="#diensten">Onze diensten <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <ul class="hero-checks">
+            <li>Maandelijks opzegbaar</li>
+            <li>Klein team, vast aanspreekpunt</li>
+            <li>Vaste prijs, geen % op je budget</li>
+            <li>Antwoord binnen 1 werkdag</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <span class="q1"></span><span class="q2"></span>
+          <img class="dash" src="img/hero-dashboard.svg" alt="" aria-hidden="true">
+          <div class="team-card">
+            <span class="team-label">Jouw team</span>
+            <div class="member"><img class="ring-pink" src="img/kato.jpg" alt=""><span><strong>Kato</strong>Advertentie specialist</span></div>
+            <div class="member"><img class="ring-yellow" src="img/ruben-portret.jpg" alt=""><span><strong>Ruben</strong>Concept &amp; strategie</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platformen: apart blok -->
+  <section class="platforms-band" aria-label="Platformen">
+    <div class="wrap">
+      <div class="platforms">
+        <span class="label">We zijn actief op</span>
+        <ul>
+          <li><img class="lg lg-logo-google" src="img/logo-google.svg" alt="Google"></li>
+          <li><img class="lg lg-logo-facebook" src="img/logo-facebook.svg" alt="Facebook"></li>
+          <li><img class="lg lg-logo-instagram" src="img/logo-instagram.svg" alt="Instagram"></li>
+          <li><img class="lg lg-logo-linkedin" src="img/logo-linkedin.svg" alt="LinkedIn"></li>
+          <li><img class="lg lg-logo-youtube" src="img/logo-youtube.svg" alt="YouTube"></li>
+          <li><img class="lg lg-logo-ai" src="img/logo-ai.svg" alt="AI-assistenten zoals ChatGPT en Copilot"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERKENBAAR – VERSIE C (actief sinds 02/11): tekst "Al eens een bureau gehad?" in de originele vormgeving met foto.
+       Terug naar A of B: verwijder deze <section> en haal de gewenste <template> eronder weg (laat de inhoud ervan staan). -->
+  <section class="section pains" aria-labelledby="pains-title">
+    <div class="wrap">
+      <div class="pains-grid">
+        <div class="pains-head">
+          <div class="pain-list">
+            <h2 id="pains-title">Al geadverteerd?<br>Dan herken je dit wellicht.</h2>
+            <details class="pain-item" name="pains">
+              <summary><span class="mark circle" aria-hidden="true"></span><h3>"Ik betaal elke maand, maar ik weet niet wat het oplevert."</h3><span class="pm" aria-hidden="true"></span></summary>
+              <div class="answer"><b>Zo lossen we het op</b><p>We zetten de tracking zelf op en meten naast offertes ook websiteclicks. Zo krijg je zicht op het hele parcours dat een klant aflegt, en waar die instapt of afhaakt.</p></div>
+            </details>
+            <details class="pain-item" name="pains">
+              <summary><span class="mark quarter" aria-hidden="true"></span><h3>"Ik krijg een pdf vol grafieken en niemand legt hem uit."</h3><span class="pm" aria-hidden="true"></span></summary>
+              <div class="answer"><b>Zo lossen we het op</b><p>We maken een dashboard op maat van de klant en plannen elke maand een gesprek: wat werkte, wat niet en wat is de volgende stap.</p></div>
+            </details>
+            <details class="pain-item" name="pains">
+              <summary><span class="mark square" aria-hidden="true"></span><h3>"Ik wilde stoppen, maar zat nog vast tot het einde van het jaar."</h3><span class="pm" aria-hidden="true"></span></summary>
+              <div class="answer"><b>Zo lossen we het op</b><p>Maandelijks opzegbaar, zonder kleine letters.</p></div>
+            </details>
+          </div>
+        </div>
+        <aside class="pain-cta" aria-label="Plan een afspraak">
+          <div class="photo"><img src="img/team.jpg" alt="" loading="lazy"></div>
+          <span class="deco" aria-hidden="true"></span>
+          <a class="btn btn-accent" href="afspraak.html">Plan een afspraak <span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERKENBAAR – VERSIE B (kaarten, test 02/11; staat uit zolang ze in deze template zit) -->
+  <template id="herkenbaar-versie-b">
+  <section class="section pains pains-b" aria-labelledby="pains-b-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pains-b-title">Al eens een bureau gehad? Dan herken je dit wellicht.</h2>
+        <p>De drie zinnen die we het vaakst horen bij een eerste gesprek.</p>
+      </div>
+      <div class="pb-grid">
+        <article class="pb-card"><span class="mark circle" aria-hidden="true"></span><h3>"Ik betaal elke maand, maar ik weet niet wat het oplevert."</h3><p><b>Bij ons:</b> we zetten de tracking zelf op en meten naast offertes ook websiteclicks. Zo krijg je zicht op het hele parcours dat een klant aflegt, en waar die instapt of afhaakt.</p></article>
+        <article class="pb-card"><span class="mark quarter" aria-hidden="true"></span><h3>"Ik krijg een pdf vol grafieken en niemand legt hem uit."</h3><p><b>Bij ons:</b> we maken een dashboard op maat van de klant en plannen elke maand een gesprek: wat werkte, wat niet en wat is de volgende stap.</p></article>
+        <article class="pb-card"><span class="mark square" aria-hidden="true"></span><h3>"Ik wilde stoppen, maar zat nog vast tot het einde van het jaar."</h3><p><b>Bij ons:</b> maandelijks opzegbaar, zonder kleine letters.</p></article>
+      </div>
+    </div>
+  </section>
+  </template>
+
+  <!-- HERKENBAAR – VERSIE A (origineel, staat uit zolang ze in deze template zit) -->
+  <template id="herkenbaar-versie-a">
+  <!-- Herkenbaar: drie herkenbare situaties als FAQ + oproep -->
+  <section class="section pains" aria-labelledby="pains-title">
+    <div class="wrap">
+      <div class="pains-grid">
+        <div class="pains-head">
+          <div class="pain-list">
+            <h2 id="pains-title">Herkenbaar voor jouw onderneming?</h2>
+            <details class="pain-item" name="pains" open>
+              <summary><span class="mark circle" aria-hidden="true"></span><h3>Je hebt er de tijd niet voor</h3><span class="pm" aria-hidden="true"></span></summary>
+              <p class="answer">Je hebt een bedrijf en je bent goed in wat je doet. Advertenties opzetten en dagelijks opvolgen? Daar is geen ruimte voor en dat verstaan wij ook.</p>
+            </details>
+            <details class="pain-item" name="pains">
+              <summary><span class="mark quarter" aria-hidden="true"></span><h3>Je concurrenten doen het</h3><span class="pm" aria-hidden="true"></span></summary>
+              <p class="answer">Terwijl je twijfelt, verschijnen zij wél in de feed van jouw klanten. En dat is niet omdat ze betere diensten leveren.</p>
+            </details>
+            <details class="pain-item" name="pains">
+              <summary><span class="mark square" aria-hidden="true"></span><h3>Je wil weten wat het opbrengt</h3><span class="pm" aria-hidden="true"></span></summary>
+              <p class="answer">Adverteren zonder opvolging is geld verliezen. Wij sturen bij waar nodig en delen met jou de belangrijkste inzichten.</p>
+            </details>
+          </div>
+        </div>
+        <aside class="pain-cta" aria-label="Plan een meeting">
+          <div class="photo"><img src="img/team.jpg" alt="" loading="lazy"></div>
+          <span class="deco" aria-hidden="true"></span>
+          <a class="btn btn-accent" href="afspraak.html">Plan een meeting <span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+  </template>
+
+  <!-- Diensten: vier kanalen + content als aparte dienst -->
+  <section class="section" id="diensten" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Onze diensten</span>
+        <h2 id="services-title">Wat we voor je doen</h2>
+      </div>
+      <div class="service-grid">
+        <a class="service" href="google-ads.html"><span class="icon"><img src="img/icon-google.svg" alt=""></span><h3>Google Ads</h3><p>Gevonden worden zodra je klant naar jou zoekt.</p><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="service" href="meta-ads.html"><span class="icon"><img src="img/icon-meta.svg" alt=""></span><h3>Facebook &amp; Instagram</h3><p>Van scroller naar klant, gericht op jouw ideale klantenprofiel.</p><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="service" href="linkedin-ads.html"><span class="icon"><img src="img/icon-linkedin.svg" alt=""></span><h3>LinkedIn-advertenties</h3><p>Recht naar de beslissers, per functie en per sector.</p><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="service" href="youtube-ads.html"><span class="icon"><img src="img/icon-youtube.svg" alt=""></span><h3>YouTube-advertenties</h3><p>Jouw verhaal in beeld, nog vóór de video begint.</p><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="service" href="ai-ads.html"><span class="icon"><img src="img/icon-ai.svg" alt=""></span><h3>AI-advertenties</h3><p>Zichtbaar in de antwoorden van ChatGPT en Copilot.</p><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="service dark" href="content-creatie.html"><span class="icon"><img src="img/icon-content.svg" alt=""></span><h3>Content creatie</h3><p>De beelden voor je advertenties maken we zelf.</p><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aanpak -->
+  <section class="section approach" id="aanpak">
+    <div class="wrap">
+      <div class="approach-row">
+        <div class="media"><img src="img/aanpak-team.jpg" alt="Het Wilko-team"></div>
+        <div class="copy">
+          <span class="eyebrow">Onze aanpak</span>
+          <h2>Niet één vaste succesformule</h2>
+          <p>Onze werkwijze is geen copy/paste verhaal. Wij geloven niet in standaardtrucjes. Samen met bedrijven zoals De Nationale kamer van Gerechtsdeurwaarders en Geo-Thermics hebben we al laten zien dat een persoonlijke, mensgerichte strategie het verschil maakt.</p>
+          <p>En of je nu een klein lokaal bedrijf bent of een gevestigde kmo: we gebruiken de laatste technologieën en trends om jouw boodschap op het juiste moment bij de juiste persoon te krijgen.</p>
+        </div>
+      </div>
+      <!-- Meten wat telt (sinds 03/11). Oude rij "Meer bezoekers. Maar vooral meer klanten." staat in de template eronder. -->
+      <div class="approach-row m2" id="meten">
+        <div class="copy">
+          <span class="eyebrow">Meten wat telt</span>
+          <h2>Een klik is geen klant</h2>
+          <p>Voor we een euro uitgeven, brengen we het hele parcours in kaart: van advertentie tot getekende offerte. Zo zien we wat echt iets oplevert, en sturen we bij op basis van wie de offerte tekent.</p>
+        </div>
+        <div class="m2-grid">
+          <article><div class="m2-top"><span class="m2-ic" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><rect width="72" height="72" fill="#F2F1FF"/><rect opacity="0.35" x="15" y="19" width="42" height="34" rx="6" fill="#4A3AFF"/><rect x="15" y="19" width="42" height="8" rx="4" fill="#4A3AFF"/><path d="M24 45l7-7 5 4 9-9M40 33h5v5" stroke="#4A3AFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nr" aria-hidden="true">01</span></div><h3>Landingspagina-check</h3><p>Converteert je pagina slecht? Dan zeggen we dat eerst, en zetten we ze samen helemaal op punt. Meer budget lost dat niet op.</p></article>
+          <article><div class="m2-top"><span class="m2-ic" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><rect width="72" height="72" fill="#F2F1FF"/><circle cx="35" cy="37" r="18" fill="#4A3AFF" opacity="0.35"/><circle cx="35" cy="37" r="7.5" fill="#4A3AFF"/><path d="M41 31 52 20M46 20h6v6" stroke="#4A3AFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nr" aria-hidden="true">02</span></div><h3>Conversietracking</h3><p>Formulieren, mails, klikken op je contactgegevens. Via Google Tag Manager en GA4 zien we alles wat een bezoeker doet.</p></article>
+          <article><div class="m2-top"><span class="m2-ic" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><rect width="72" height="72" fill="#F2F1FF"/><path opacity="0.35" d="M24 15h17l10 10v27a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4Z" fill="#4A3AFF"/><circle cx="46" cy="48" r="10" fill="#4A3AFF"/><path d="M41.5 48.2l3 3 6-6" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nr" aria-hidden="true">03</span></div><h3>Van aanvraag tot klant</h3><p>Welke aanvragen werden een getekende offerte? Die info sturen we terug naar Google, zodat het stuurt op betalende klanten in plaats van op nieuwsgierigen.</p></article>
+          <article><div class="m2-top"><span class="m2-ic" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><rect width="72" height="72" fill="#F2F1FF"/><path opacity="0.35" d="M17 19h36L40 35v13l-10 6V35L17 19Z" fill="#4A3AFF"/><circle cx="50" cy="50" r="7" fill="#4A3AFF"/></svg></span><span class="nr" aria-hidden="true">04</span></div><h3>Waar haken ze af?</h3><p>We zien op welke pagina of bij welk formulierveld bezoekers afhaken. Wie interesse toonde maar niets aankocht, krijgt je advertentie opnieuw te zien via remarketing.</p></article>
+        </div>
+      </div>
+      <template id="aanpak-rij-oud">
+      <div class="approach-row flip">
+        <div class="media"><img src="img/aanpak-funnel.jpg" alt="Van eerste klik tot aankoop"></div>
+        <div class="copy">
+          <span class="eyebrow">Resultaat</span>
+          <h2>Meer bezoekers. Maar vooral meer klanten.</h2>
+          <p>Bezoekers binnenhalen is één ding. Zorgen dat ze ook converteren, is een ander verhaal. We kijken verder dan klikken en bereik — en sturen bij tot jouw campagne écht rendeert.</p>
+          <p>Van de eerste klik tot de uiteindelijke aankoop — we houden het overzicht en begeleiden de klant door de hele funnel.</p>
+        </div>
+      </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section quotes" id="klanten" aria-labelledby="quotes-title">
+    <div class="wrap">
+      <div class="quotes-head">
+        <div><span class="eyebrow">Klanten aan het woord</span><h2 id="quotes-title">Hoor het van onze klanten</h2></div>
+        <div class="nav-btns"><button type="button" class="nb" data-dir="-1" aria-label="Vorige review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="nb" data-dir="1" aria-label="Volgende review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="q-track" tabindex="0" aria-label="Reviews van klanten">
+        <figure class="q-card">
+          <div class="ph"><img src="img/reviews/geothermie.jpg" alt="" style="object-position:50% 40%" loading="lazy"><span class="sector">Geothermie</span></div>
+          <div class="bd"><span class="mk" aria-hidden="true"><svg viewBox="0 0 32 24" fill="currentColor"><path d="M0 24V14C0 6.5 4.2 1.4 12 0v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/><path d="M20 24V14c0-7.5 4.2-12.6 12-14v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/></svg></span><h3>Altijd bereikbaar en ze komen hun afspraken na.</h3><blockquote>Het fijne aan werken met Wilko is dat ze altijd bereikbaar zijn, afspraken nakomen en je op ieder vlak van marketing kunnen helpen.</blockquote><figcaption><strong>Wout Depoot</strong><img class="lg lg-client-geothermics" src="img/client-geothermics.svg" alt="Geo-Thermics"></figcaption></div>
+        </figure>
+        <figure class="q-card">
+          <div class="ph"><img src="img/reviews/juridisch.jpg" alt="" loading="lazy"><span class="sector">Juridisch</span></div>
+          <div class="bd"><span class="mk" aria-hidden="true"><svg viewBox="0 0 32 24" fill="currentColor"><path d="M0 24V14C0 6.5 4.2 1.4 12 0v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/><path d="M20 24V14c0-7.5 4.2-12.6 12-14v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/></svg></span><h3>We weten altijd waar ons budget naartoe gaat.</h3><blockquote>Er wordt écht geluisterd naar onze wensen. Wat we vooral waarderen, is de transparante terugkoppeling: we weten altijd precies welke resultaten er behaald zijn en hoe ons budget werd ingezet.</blockquote><figcaption><strong>Sylvie Vanmaele</strong><img class="lg lg-client-gerechtsdeurwaarders" src="img/client-gerechtsdeurwaarders.svg" alt="De Nationale Kamer van Gerechtsdeurwaarders"></figcaption></div>
+        </figure>
+        <figure class="q-card">
+          <div class="ph"><img src="img/reviews/industrie.jpg" alt="" loading="lazy"><span class="sector">Industrie</span></div>
+          <div class="bd"><span class="mk" aria-hidden="true"><svg viewBox="0 0 32 24" fill="currentColor"><path d="M0 24V14C0 6.5 4.2 1.4 12 0v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/><path d="M20 24V14c0-7.5 4.2-12.6 12-14v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/></svg></span><h3>Onze accounts worden tot in de puntjes geoptimaliseerd.</h3><blockquote>De samenwerking met Ruben is eenvoudig door zijn persoonlijke betrokkenheid. Hij zorgt samen met Kato dat onze accounts tot in de puntjes worden geoptimaliseerd, waardoor ons budget efficiënt wordt ingezet.</blockquote><figcaption><strong>Nick Maes</strong><img class="lg lg-client-iba" src="img/client-iba.svg" alt="iba Benelux"></figcaption></div>
+        </figure>
+        <figure class="q-card">
+          <div class="ph"><img src="img/reviews/review-4.jpg" alt="" style="object-position:50% 45%" loading="lazy"><span class="sector">Boomverzorging</span></div>
+          <div class="bd"><span class="mk" aria-hidden="true"><svg viewBox="0 0 32 24" fill="currentColor"><path d="M0 24V14C0 6.5 4.2 1.4 12 0v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/><path d="M20 24V14c0-7.5 4.2-12.6 12-14v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/></svg></span><h3>Advertenties en website eindelijk op één lijn.</h3><blockquote>Onze advertenties liepen al, maar de website hield ze tegen. Wilko maakte een nieuwe site met sterke landingspagina's per dienst en een goede basis voor SEO. Nu sluiten advertentie en pagina naadloos op elkaar aan.</blockquote><figcaption><strong>Lode Jans</strong><img class="lg lg-client-stamgast" src="img/client-stamgast.svg" alt="Stamgast Boombeheer"></figcaption></div>
+        </figure>
+        <figure class="q-card">
+          <div class="ph"><img src="img/reviews/review-6.jpg" alt="" loading="lazy"><span class="sector">Evenementen</span></div>
+          <div class="bd"><span class="mk" aria-hidden="true"><svg viewBox="0 0 32 24" fill="currentColor"><path d="M0 24V14C0 6.5 4.2 1.4 12 0v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/><path d="M20 24V14c0-7.5 4.2-12.6 12-14v5c-3.6 1-5.6 3.6-6 7.5h6V24Z"/></svg></span><h3>Snel een hands-on oplossing.</h3><blockquote>Ruben heeft de gave om ons heel snel een hands-on oplossing te bieden. Zijn heldere communicatie, efficiëntie en jarenlange ervaring zorgen voor een erg constructieve samenwerking!</blockquote><figcaption><strong>Dries Velghe</strong><img class="lg lg-client-roodsnor" src="img/client-roodsnor.png?v=3" alt="Roodsnor"></figcaption></div>
+        </figure>
+      </div>
+      <div class="q-dots" aria-label="Kies een review"></div>
+    </div>
+  </section>
+
+  <!-- Wat je kan verwachten + adviesgesprek -->
+  <section class="section duo" id="team" aria-labelledby="duo-title">
+    <div class="wrap">
+      <div class="duo-grid">
+        <div class="duo-photos single">
+          <!-- TIJDELIJKE FOTO: vervangen door een foto van Kato & Ruben aan het werk -->
+          <figure class="person"><img src="img/over-hero.jpg" alt="Kato en Ruben aan het werk"></figure>
+        </div>
+        <div class="duo-copy">
+          <span class="eyebrow">Met wie je samenwerkt</span>
+          <h2 id="duo-title">Dezelfde twee gezichten. Geen tussenpersonen.</h2>
+          <p>Bij ons praat je niet met een accountmanager die alles doorgeeft. Je werkt rechtstreeks met Kato en Ruben, van het eerste gesprek tot het maandelijkse rapport.</p>
+          <ul class="checks">
+            <li><span><b>Rechtstreeks contact</b>Je spreekt de mensen die je campagnes op de voet volgen.</span></li>
+            <li><span><b>Snel geschakeld</b>Een klein team beslist kort op de bal, zonder vergaderrondes.</span></li>
+            <li><span><b>Scherp geprijsd</b>Geen dure kantoren of lagen overhead. Dat merk je aan de factuur.</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn-primary" href="over-ons.html">Leer ons kennen</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adviesgesprek (los blok): sinds 09/11 niet meer op de homepage (komt naast het contactformulier). Blijft op de dienstpagina's. Terugzetten: de template-tags rond deze sectie weghalen. -->
+  <template id="adviesgesprek-blok">
+  <section class="section call-section" aria-labelledby="call-title">
+    <div class="wrap">
+      <aside class="call">
+        <div class="call-text">
+          <h2 id="call-title">Plan een adviesgesprek met Ruben</h2>
+          <span class="duration">30 minuten</span>
+          <p>Kom vrijblijvend te weten wat Wilko voor jou kan betekenen. Je krijgt meteen een eerlijk beeld van de mogelijkheden en een prijsindicatie. Beslis daarna zelf of er een match is.</p>
+          <div class="btn-row"><a class="btn btn-yellow" href="afspraak.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg>Plan een videocall</a><a class="btn btn-outline-light" href="#contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Stuur een bericht</a></div>
+        </div>
+        <div class="call-visual" aria-hidden="true">
+          <img src="img/ruben-adviesgesprek.jpg" alt="">
+        </div>
+      </aside>
+    </div>
+  </section>
+  </template>
+
+  <!-- FAQ -->
+  <section class="section faq" id="vragen" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <span class="eyebrow">Veelgestelde vragen</span>
+          <h2 id="faq-title">Vraag het gewoon</h2>
+          <div class="chips" id="faqChips"><button type="button" data-i="0" aria-pressed="true">Lange-termijn commitment nodig?</button><button type="button" data-i="1" aria-pressed="false">Weet ik vooraf wat de kosten zullen zijn?</button><button type="button" data-i="2" aria-pressed="false">Waarom is een website audit belangrijk?</button><button type="button" data-i="3" aria-pressed="false">Zowel voor B2B als B2C?</button></div>
+          <a class="wa" href="https://wa.me/32483082477?text=Hoi%20Kato%20en%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
+        </div>
+        <div class="chat">
+          <div class="chat-top"><span class="chat-logo" aria-hidden="true"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><div><strong>Wilko</strong><span>Kato &amp; Ruben</span></div></div>
+          <div class="chat-log" id="faqLog" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="form-card">
+        <div class="contact-head">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">Stuur ons een bericht</h2>
+          <p>Laat weten wie je bent en wat je wil weten. Je krijgt antwoord binnen 1 werkdag.</p>
+        </div>
+          <form class="form" id="contact-form" novalidate>
+            <div class="field"><label for="f-naam">Naam</label><input id="f-naam" name="naam" autocomplete="name" placeholder="Naam" required></div>
+            <div class="field"><label for="f-bedrijf">Bedrijf</label><input id="f-bedrijf" name="bedrijf" autocomplete="organization" placeholder="Bedrijfsnaam"></div>
+            <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="E-mailadres" required></div>
+            <div class="field"><label for="f-tel">Telefoon</label><input id="f-tel" name="telefoon" type="tel" autocomplete="tel" placeholder="0455/123.456"></div>
+            
+            <div class="field"><label for="f-dienst">Wij zijn op zoek naar …</label>
+              <select id="f-dienst" name="dienst">
+                <option value="">Kies een dienst</option>
+                <option>Google Advertenties</option>
+                <option>Instagram &amp; Facebook Advertenties</option>
+                <option>LinkedIn Advertenties</option>
+                <option>YouTube Advertenties</option>
+                <option>AI-advertenties</option>
+                <option>Content creatie</option>
+                <option>Advies</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-bron">Waar heb je Wilko leren kennen?</label>
+              <select id="f-bron" name="bron">
+                <option value="">Kies een antwoord</option>
+                <option>Via Google</option>
+                <option>Via LinkedIn</option>
+                <option>Via Facebook of Instagram</option>
+                <option>Via een kennis of klant</option>
+                <option>Andere</option>
+              </select>
+            </div>
+            <div class="field full"><label for="f-bericht">Bericht</label><textarea id="f-bericht" name="bericht" placeholder="Met wat kunnen we jullie van dienst zijn …"></textarea></div>
+            <button class="btn btn-primary btn-send" type="submit">Verstuur <svg class="plane" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5"/><path d="m21.5 2.5-7 19-4-8-8-4 19-7Z"/></svg></button>
+            <p class="form-done" id="form-done" hidden>Bedankt alvast voor je bericht. Doorgaans reageren we binnen 1 werkdag. (Testversie: er werd niets verstuurd.)</p>
+          </form>
+        </div>
+        <aside class="cph" aria-labelledby="ways-title">
+          <img class="cph-img" src="img/ruben-adviesgesprek.jpg" alt="Ruben in een videocall aan zijn bureau"><span class="cph-tint" aria-hidden="true"></span>
+          <div class="cph-in">
+            <h3 id="ways-title">Liever meteen praten?</h3>
+            <div class="cph-acts">
+              <a class="cph-vc" href="afspraak.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg></i><span><b>Plan een videocall</b><small>30 min., kies zelf een moment</small></span></a>
+              <a class="cph-wa" href="https://wa.me/32483082477?text=Hoi%20Kato%20en%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path fill="currentColor" d="M9.1 7.6c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.4 0 .6l-.5.6c-.1.2-.2.3 0 .6.5.9 1.2 1.6 2.1 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.5.4-1.2.6-2 .4-1.6-.4-3-1.4-4.1-2.6-.9-1-1.6-2.1-1.8-3.3-.1-.8.2-1.5.7-1.9.3-.3.6-.4 1-.4Z"/></svg></i><span><b>Stuur een WhatsApp</b><small>Snel een vraag stellen</small></span></a>
+              <a href="mailto:ruben@shorrt.be"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>ruben@shorrt.be</b><small>Mail ons</small></span></a>
+              <a href="tel:+32483082477"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></i><span><b>0483/082.477</b><small>Bel ons</small></span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Wilko, naar de homepage"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Wilko</a>
+        <address>Zandberg 7, B.001<br>9000 Gent</address>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="google-ads.html">Google Ads</a></li>
+          <li><a href="meta-ads.html">Facebook &amp; Instagram</a></li>
+          <li><a href="linkedin-ads.html">LinkedIn-advertenties</a></li>
+          <li><a href="youtube-ads.html">YouTube-advertenties</a></li>
+          <li><a href="ai-ads.html">AI-advertenties</a></li>
+          <li><a href="content-creatie.html">Content creatie</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Wilko</h4>
+        <ul>
+          <li><a href="#aanpak">Aanpak</a></li>
+          <li><a href="#klanten">Klanten</a></li>
+          <li><a href="#vragen">Vragen</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:ruben@shorrt.be">ruben@shorrt.be</a></li>
+          <li><a href="tel:+32483082477">0483/082.477</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Wilko</span><span>Testversie homepage</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Sticky header: infobalk schuift weg, navigatie blijft
+  var header = document.querySelector('.site-header');
+  var topbar = document.querySelector('.topbar');
+  var h = 0;
+  function measure() { h = topbar && topbar.offsetParent ? topbar.offsetHeight : 0; document.documentElement.style.setProperty('--topbar-h', h + 'px'); }
+  function onScroll() { header.classList.toggle('is-stuck', window.scrollY > h); }
+  measure(); onScroll();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobiel menu
+  var toggle = document.getElementById('menu-toggle');
+  var menu = document.getElementById('menu');
+  function setMenu(open) { menu.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen'); }
+  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a') && window.innerWidth < 992) setMenu(false); });
+
+  // Dropdown "Adverteren": klik/tik opent, klik buiten of Escape sluit
+  var drop = document.querySelector('.has-drop');
+  var dropBtn = drop.querySelector('.drop-toggle');
+  function setDrop(open) { drop.classList.toggle('open', open); dropBtn.setAttribute('aria-expanded', String(open)); }
+  dropBtn.addEventListener('click', function (e) { e.stopPropagation(); setDrop(!drop.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!drop.contains(e.target)) setDrop(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drop.classList.contains('open')) { setDrop(false); dropBtn.focus(); } });
+  drop.addEventListener('focusout', function (e) { if (window.innerWidth >= 992 && !drop.contains(e.relatedTarget)) setDrop(false); });
+
+  // FAQ: één antwoord tegelijk open (fallback voor browsers zonder details[name])
+  ['.pain-item'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) document.querySelectorAll(sel).forEach(function (o) { if (o !== d) o.open = false; }); });
+    });
+  });
+
+  // Testformulier
+  var cf = document.getElementById('contact-form');
+  if (cf) cf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = cf.querySelector('.btn-send'); if (b) { b.classList.remove('sent'); void b.offsetWidth; b.classList.add('sent'); }
+    document.getElementById('form-done').hidden = false;
+  });
+})();
+</script>
+
+<script>
+/* Teamkader: onderkant uitlijnen met onderkant van de knop "Onze diensten" (enkel als hero naast elkaar staat) */
+(function () {
+  var card = document.querySelector('.hero-visual .team-card');
+  var box = card && card.parentElement;
+  var btn = document.querySelector('.hero a.btn[href="#diensten"]') || document.querySelectorAll('.hero .btn')[1];
+  if (!card || !btn) return;
+  function align() {
+    card.style.top = '';
+    var b = box.getBoundingClientRect(), k = btn.getBoundingClientRect();
+    if (b.left < k.right) return; /* gestapeld (mobiel): standaardpositie */
+    var top = k.bottom - b.top - card.offsetHeight;
+    card.style.top = (top / b.height * 100).toFixed(2) + '%';
+  }
+  align();
+  addEventListener('resize', align);
+  if (document.fonts) document.fonts.ready.then(align);
+  addEventListener('load', align);
+})();
+</script>
+<script>
+/* Reviews-carrousel: pijlen, bolletjes, swipe via scroll-snap */
+(function () {
+  var sec = document.getElementById('klanten'); if (!sec) return;
+  var track = sec.querySelector('.q-track'), dots = sec.querySelector('.q-dots'), btns = sec.querySelectorAll('.nb');
+  function step() { var c = track.children[0]; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 24); }
+  function pages() { return Math.max(1, Math.ceil((track.scrollWidth - track.clientWidth) / step() - 0.05) + 1); }
+  function update() {
+    var max = track.scrollWidth - track.clientWidth - 2, idx = Math.round(track.scrollLeft / step());
+    btns[0].disabled = track.scrollLeft <= 2; btns[1].disabled = track.scrollLeft >= max;
+    [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', (track.scrollLeft >= max ? dots.children.length - 1 : idx) === i ? 'true' : 'false'); });
+  }
+  function build() {
+    dots.innerHTML = '';
+    for (var i = 0; i < pages(); i++) (function (i) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Review ' + (i + 1));
+      d.addEventListener('click', function () { track.scrollTo({ left: step() * i }); }); dots.appendChild(d); })(i);
+    update();
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { track.scrollBy({ left: step() * +b.dataset.dir }); }); });
+  track.addEventListener('scroll', function () { requestAnimationFrame(update); });
+  addEventListener('resize', build); build();
+})();
+</script>
+<script>
+/* FAQ-chat */
+(function () {
+  var F = [["Lange-termijn commitment nodig?", "Zeker niet! Wij vragen alleen om een engagement van 3 maanden. Dit geeft ons genoeg tijd om de eerste doelen te halen en te laten zien dat onze aanpak werkt. Onze dienstverlening blijft sowieso maandelijks opzegbaar.", "Ruben", "img/ruben.jpg"], ["Weet ik vooraf wat de kosten zullen zijn?", "Ja. Je weet op voorhand wat je betaalt — geen verrassingen achteraf. We werken met een vast maandelijks bedrag dat past bij jouw situatie.", "Ruben", "img/ruben.jpg"], ["Waarom is een website audit belangrijk?", "Voor we advertenties opstarten, checken we of je website klaar is om bezoekers te ontvangen. Want een goede advertentie op een trage of onduidelijke website is zonde van het verloren budget. Zo weten we zeker dat elke klik ook effectief iets oplevert.", "Kato", "img/kato.jpg"], ["Zowel voor B2B als B2C?", "Ja, voor beide. Bij B2B richten we ons op de juiste functies en sectoren. Bij B2C op interesses, gedrag en demografie. Het platform verschilt, de aanpak ook — maar het resultaat is hetzelfde: de juiste mensen bereiken.", "Kato", "img/kato.jpg"]], chips = document.getElementById('faqChips'), log = document.getElementById('faqLog');
+  if (!chips) return;
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function show(i) {
+    [].forEach.call(chips.children, function (b, j) { b.setAttribute('aria-pressed', i === j ? 'true' : 'false'); });
+    log.innerHTML = '<div class="bub me">' + esc(F[i][0]) + '</div><div class="bub-row"><img src="' + F[i][3] + '" alt=""><div class="bub them"><small>' + F[i][2] + '</small>' + esc(F[i][1]) + '</div></div>';
+  }
+  chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; show(+b.dataset.i);
+    if (innerWidth <= 900) log.parentElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  show(0);
+})();
+</script>
+
+<script>
+/* Beelden laden: fade-in voor beelden die later laden (09/11) */
+(function () {
+  function prep(i) {
+    if (i.dataset.lz) return; i.dataset.lz = '1';
+    if (i.complete) return;
+    i.classList.add('lz-wait');
+    function done() { i.classList.remove('lz-wait'); i.classList.add('lz-in'); }
+    i.addEventListener('load', done, { once: true });
+    i.addEventListener('error', function () { i.classList.remove('lz-wait'); }, { once: true });
+  }
+  document.querySelectorAll('img').forEach(prep);
+})();
+</script>
+</body></html>
+</body></html>
