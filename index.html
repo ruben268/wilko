@@ -273,6 +273,8 @@ p { margin: 0; }
 .pain-cta { border-radius: var(--radius); overflow: hidden; position: relative; min-height: 420px; box-shadow: var(--shadow); isolation: isolate; }
 .pain-cta .photo { position: absolute; inset: 0; }
 .pain-cta .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+/* 07/12: nieuwe foto, positie gekozen door Ruben (x 0%, y 30%, zoom 102%) */
+.pain-cta .photo img.ot { object-position: 0% 30%; transform: scale(1.02); transform-origin: 0% 30%; }
 .pain-cta .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,20,43,.45), rgba(20,20,43,0) 40%); }
 .pain-cta .deco { position: absolute; left: 0; top: 0; width: 96px; height: 96px; background: var(--red); border-radius: 0 0 100% 0; z-index: 1; }
 .pain-cta .deco::after { content: ""; position: absolute; left: 0; top: 96px; width: 48px; height: 48px; background: var(--yellow); border-radius: 0 0 48px 0; }
@@ -327,6 +329,8 @@ p { margin: 0; }
 .approach-row.flip .media { order: 2; }
 .approach .media { position: relative; }
 .approach .media img { border-radius: var(--radius); width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: var(--shadow-hover); position: relative; z-index: 1; }
+/* 07/12: nieuwe foto, positie gekozen door Ruben (x 100%, y 77%, zoom 100%) */
+.approach .media img.fk { object-position: 100% 77%; }
 .approach .media::before { content: ""; position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); left: -8%; top: -8%; z-index: 0; }
 .approach-row.flip .media::before { background: var(--lavender); left: auto; right: -8%; top: auto; bottom: -8%; }
 .approach .copy p { font-size: 18px; }
@@ -373,7 +377,7 @@ p { margin: 0; }
 .nav-cta.btn-avatar .av::after { width: 11px; height: 11px; }
 /* Twee gezichten: één foto van ons aan het werk */
 .duo-photos.single { grid-template-columns: 1fr; }
-.duo-photos.single .person img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
+.duo-photos.single .person img { aspect-ratio: 4 / 5; object-position: 50% 45%; }
 /* Testimonials */
 .quotes { background: var(--primary-dark); position: relative; overflow: hidden; }
 .quotes::before { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: var(--primary); right: -120px; top: -140px; }
@@ -528,6 +532,10 @@ p { margin: 0; }
 .field input, .field select, .field textarea { font: 400 17px/1.4 var(--font); color: var(--ink); background: var(--tint); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 100%; }
 .field textarea { min-height: 140px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(74, 58, 255, .15); }
+/* 30/11: lege keuzelijst (Kies een dienst / Kies een antwoord) lichtgrijs zoals de placeholders */
+.field ::placeholder { color: #757575; opacity: 1; }
+.field select:has(option[value=""]:checked) { color: #757575; }
+.field select option { color: var(--ink); }
 .form .btn { grid-column: 1 / -1; width: 100%; }
 .form-done { grid-column: 1 / -1; background: var(--lavender); color: var(--ink); border-radius: 10px; padding: var(--s2); font-weight: 500; }
 @media (max-width: 991px) { .contact-grid { grid-template-columns: 1fr; gap: var(--s4); } .contact-grid .form-card, .contact-blue { grid-column: auto; } .contact-blue { padding: var(--s4) var(--s3); } }
@@ -626,6 +634,10 @@ img.lz-in { animation: lzIn .45s ease both; }
 /* 23/11: contactkader versie B6 (foto + blauwe overloop + vier knoppen) en compacter formulier */
 .cph { grid-column: 8 / span 5; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
 .cph .cph-img { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: auto; transform: translateY(-50px); z-index: 0; display: block; max-width: none; }
+/* 07/12: foto loopt zacht uit in het blauw, zodat de onderrand nergens zichtbaar is */
+.cph .cph-img { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 94%); mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 94%); }
+/* 07/12: kadrering gekozen door Ruben (x -3%, y -10%, zoom 106%) */
+.cph .cph-img { transform: translate(-3%, -10%) scale(1.06); transform-origin: 50% 0; }
 .cph .cph-tint { position: absolute; left: 0; right: 0; top: 0; height: 72%; background: var(--primary); mix-blend-mode: multiply; opacity: .15; z-index: 1; }
 .cph::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(74,58,255,0) 0%, rgba(74,58,255,0) 30%, rgba(74,58,255,.8) 52%, var(--primary) 66%, var(--primary) 100%); }
 .cph .cph-in { position: relative; z-index: 3; padding: var(--s4); display: flex; flex-direction: column; gap: 12px; }
@@ -775,7 +787,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           </div>
         </div>
         <aside class="pain-cta" aria-label="Plan een afspraak">
-          <div class="photo"><img src="img/team.jpg" alt="" loading="lazy"></div>
+          <div class="photo"><img class="ot" src="img/overleg-tafel.jpg" alt="Kato en Ruben in overleg met een klant" loading="lazy"></div>
           <span class="deco" aria-hidden="true"></span>
           <a class="btn btn-accent" href="afspraak.html">Plan een afspraak <span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </aside>
@@ -824,7 +836,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           </div>
         </div>
         <aside class="pain-cta" aria-label="Plan een meeting">
-          <div class="photo"><img src="img/team.jpg" alt="" loading="lazy"></div>
+          <div class="photo"><img src="img/team.jpg?v=2" alt="" loading="lazy"></div>
           <span class="deco" aria-hidden="true"></span>
           <a class="btn btn-accent" href="afspraak.html">Plan een meeting <span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </aside>
@@ -855,7 +867,7 @@ img.lz-in { animation: lzIn .45s ease both; }
   <section class="section approach" id="aanpak">
     <div class="wrap">
       <div class="approach-row">
-        <div class="media"><img src="img/aanpak-team.jpg" alt="Het Wilko-team"></div>
+        <div class="media"><img class="fk" src="img/formule-kato.jpg" alt="Kato aan het werk achter haar bureau"></div>
         <div class="copy">
           <span class="eyebrow">Onze aanpak</span>
           <h2>Niet één vaste succesformule</h2>
@@ -930,7 +942,7 @@ img.lz-in { animation: lzIn .45s ease both; }
       <div class="duo-grid">
         <div class="duo-photos single">
           <!-- TIJDELIJKE FOTO: vervangen door een foto van Kato & Ruben aan het werk -->
-          <figure class="person"><img src="img/over-hero.jpg" alt="Kato en Ruben aan het werk"></figure>
+          <figure class="person"><img src="img/duo-gezichten.jpg" alt="Kato en Ruben overleggen aan tafel"></figure>
         </div>
         <div class="duo-copy">
           <span class="eyebrow">Met wie je samenwerkt</span>
@@ -959,7 +971,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           <div class="btn-row"><a class="btn btn-yellow" href="afspraak.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg>Plan een videocall</a><a class="btn btn-outline-light" href="#contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Stuur een bericht</a></div>
         </div>
         <div class="call-visual" aria-hidden="true">
-          <img src="img/ruben-adviesgesprek.jpg" alt="">
+          <img src="img/ruben-adviesgesprek-3.jpg" alt="">
         </div>
       </aside>
     </div>
@@ -992,7 +1004,7 @@ img.lz-in { animation: lzIn .45s ease both; }
         <div class="contact-head">
           <span class="eyebrow">Contact</span>
           <h2 id="contact-title">Stuur ons een bericht</h2>
-          <p>Laat weten wie je bent en wat je wil weten. Je krijgt antwoord binnen 1 werkdag.</p>
+          <p>Waar loop je tegenaan, of wat wil je bereiken? Wij volgen je vraag zo snel mogelijk op.</p>
         </div>
           <form class="form" id="contact-form" novalidate>
             <div class="field"><label for="f-naam">Naam</label><input id="f-naam" name="naam" autocomplete="name" placeholder="Naam" required></div>
@@ -1028,7 +1040,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           </form>
         </div>
         <aside class="cph" aria-labelledby="ways-title">
-          <img class="cph-img" src="img/ruben-adviesgesprek.jpg" alt="Ruben in een videocall aan zijn bureau"><span class="cph-tint" aria-hidden="true"></span>
+          <img class="cph-img" src="img/ruben-adviesgesprek-3.jpg" alt="Ruben in een videocall aan zijn bureau"><span class="cph-tint" aria-hidden="true"></span>
           <div class="cph-in">
             <h3 id="ways-title">Liever meteen praten?</h3>
             <div class="cph-acts">

@@ -455,6 +455,10 @@ p { margin: 0; }
 .field input, .field select, .field textarea { font: 400 17px/1.4 var(--font); color: var(--ink); background: var(--tint); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 100%; }
 .field textarea { min-height: 140px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(74, 58, 255, .15); }
+/* 30/11: lege keuzelijst (Kies een dienst / Kies een antwoord) lichtgrijs zoals de placeholders */
+.field ::placeholder { color: #757575; opacity: 1; }
+.field select:has(option[value=""]:checked) { color: #757575; }
+.field select option { color: var(--ink); }
 .form .btn { grid-column: 1 / -1; width: 100%; }
 .form-done { grid-column: 1 / -1; background: var(--lavender); color: var(--ink); border-radius: 10px; padding: var(--s2); font-weight: 500; }
 @media (max-width: 991px) { .contact-grid { grid-template-columns: 1fr; gap: var(--s4); } .contact-grid .form-card, .contact-blue { grid-column: auto; } .contact-blue { padding: var(--s4) var(--s3); } }
@@ -489,6 +493,8 @@ p { margin: 0; }
 .over-hero .hero-visual::before { display: none; }
 .oh-photo { position: relative; width: 100%; aspect-ratio: 580 / 817; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 60px rgba(20, 20, 43, .2); }
 .oh-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+/* 07/12: nieuwe foto, positie gekozen door Ruben (x 27%, y 75%, zoom 113%) */
+.oh-photo img.od { object-position: 27% 75%; transform: scale(1.13); transform-origin: 27% 75%; }
 /* Vormen uit het origineel */
 .oh-shape { position: absolute; z-index: -1; pointer-events: none; }
 .oh-shape.s1 { width: 400px; aspect-ratio: 1; border-radius: 50%; background: var(--primary-deep); left: -200px; top: 0; }
@@ -689,6 +695,10 @@ img.lz-in { animation: lzIn .45s ease both; }
 /* 23/11: contactkader versie B6 (foto + blauwe overloop + vier knoppen) en compacter formulier */
 .cph { grid-column: 8 / span 5; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
 .cph .cph-img { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: auto; transform: translateY(-50px); z-index: 0; display: block; max-width: none; }
+/* 07/12: foto loopt zacht uit in het blauw, zodat de onderrand nergens zichtbaar is */
+.cph .cph-img { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 94%); mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 94%); }
+/* 07/12: kadrering gekozen door Ruben (x -3%, y -10%, zoom 106%) */
+.cph .cph-img { transform: translate(-3%, -10%) scale(1.06); transform-origin: 50% 0; }
 .cph .cph-tint { position: absolute; left: 0; right: 0; top: 0; height: 72%; background: var(--primary); mix-blend-mode: multiply; opacity: .15; z-index: 1; }
 .cph::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(74,58,255,0) 0%, rgba(74,58,255,0) 30%, rgba(74,58,255,.8) 52%, var(--primary) 66%, var(--primary) 100%); }
 .cph .cph-in { position: relative; z-index: 3; padding: var(--s4); display: flex; flex-direction: column; gap: 12px; }
@@ -788,7 +798,7 @@ img.lz-in { animation: lzIn .45s ease both; }
       <div class="hero-grid">
         <div class="hero-visual">
           <span class="oh-shape s3" aria-hidden="true"></span>
-          <div class="oh-photo"><img src="img/over-hero.jpg" alt="Kato en Ruben aan het werk"></div>
+          <div class="oh-photo"><img class="od" src="img/over-duo.jpg" alt="Ruben en Kato samen aan het werk achter het scherm"></div>
         </div>
         <div class="hero-copy">
           <span class="eyebrow">Over Wilko</span>
@@ -904,7 +914,7 @@ img.lz-in { animation: lzIn .45s ease both; }
         <div class="faq-intro">
           <span class="eyebrow">Veelgestelde vragen</span>
           <h2 id="faq-title">Twijfels of vragen? Wij maken het helder</h2>
-          <div class="chips" id="faqChips"><button type="button" data-i="0" aria-pressed="true">Maken jullie gebruik van AI?</button><button type="button" data-i="1" aria-pressed="false">Wat verwachten we van de klant?</button><button type="button" data-i="2" aria-pressed="false">Wie zijn onze klanten?</button><button type="button" data-i="3" aria-pressed="false">Wat maakt ons anders van concurrenten?</button></div>
+          <div class="chips" id="faqChips"><button type="button" data-i="0" aria-pressed="true">Wat verwachten we van de klant?</button><button type="button" data-i="1" aria-pressed="false">Wie zijn onze klanten?</button><button type="button" data-i="2" aria-pressed="false">Wat maakt ons anders van concurrenten?</button><button type="button" data-i="3" aria-pressed="false">Maken jullie gebruik van AI?</button></div>
           <a class="wa" href="https://wa.me/32483082477?text=Hoi%20Kato%20en%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
         </div>
         <div class="chat">
@@ -921,7 +931,7 @@ img.lz-in { animation: lzIn .45s ease both; }
         <div class="contact-head">
           <span class="eyebrow">Contact</span>
           <h2 id="contact-title">Stuur ons een bericht</h2>
-          <p>Laat weten wie je bent en wat je wil weten. Je krijgt antwoord binnen 1 werkdag.</p>
+          <p>Waar loop je tegenaan, of wat wil je bereiken? Wij volgen je vraag zo snel mogelijk op.</p>
         </div>
           <form class="form" id="contact-form" novalidate>
             <div class="field"><label for="f-naam">Naam</label><input id="f-naam" name="naam" autocomplete="name" placeholder="Naam" required></div>
@@ -957,7 +967,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           </form>
         </div>
         <aside class="cph" aria-labelledby="ways-title">
-          <img class="cph-img" src="img/ruben-adviesgesprek.jpg" alt="Ruben in een videocall aan zijn bureau"><span class="cph-tint" aria-hidden="true"></span>
+          <img class="cph-img" src="img/ruben-adviesgesprek-3.jpg" alt="Ruben in een videocall aan zijn bureau"><span class="cph-tint" aria-hidden="true"></span>
           <div class="cph-in">
             <h3 id="ways-title">Liever meteen praten?</h3>
             <div class="cph-acts">
@@ -1102,7 +1112,7 @@ img.lz-in { animation: lzIn .45s ease both; }
 <script>
 /* FAQ-chat */
 (function () {
-  var F = [["Maken jullie gebruik van AI?", "Ja, we gebruiken AI als werkinstrument — voor data-analyse, advertentie-inspiratie en het sneller testen van ideeën. Toch blijven onze ervaring en strategische aanpak de basis van elk marketingplan.", "Kato", "img/kato.jpg"], ["Wat verwachten we van de klant?", "Jij kent jouw business het best — wij kennen ons vak. Daarom starten we met een goed gesprek: over je doelen, je markt en je concurrentie. Dat is de basis van alles.", "Ruben", "img/ruben.jpg"], ["Wie zijn onze klanten?", "Meestal kmo's en zelfstandigen met goesting om te groeien — maar te weinig tijd of kennis om zelf aan online marketing te doen. Ze willen ontzorgd worden en zeker zijn dat hun geld goed gespendeerd wordt. Klinkt dat als jou? Dan zit je goed.", "Kato", "img/kato.jpg"], ["Wat maakt ons anders van concurrenten?", "Bij een groot bureau ben je één van de velen. Bij ons één aanspreekpunt die jouw business door en door kent. Geen standaardpakketten, geen doorschuiven naar een juniors. Wel collega's die zich focussen op jouw resultaat.", "Ruben", "img/ruben.jpg"]], chips = document.getElementById('faqChips'), log = document.getElementById('faqLog');
+  var F = [["Wat verwachten we van de klant?", "Jij kent jouw business het best — wij kennen ons vak. Daarom starten we met een goed gesprek: over je doelen, je markt en je concurrentie. Dat is de basis van alles.", "Ruben", "img/ruben.jpg"], ["Wie zijn onze klanten?", "Meestal kmo's en zelfstandigen met goesting om te groeien — maar te weinig tijd of kennis om zelf aan online marketing te doen. Ze willen ontzorgd worden en zeker zijn dat hun geld goed gespendeerd wordt. Klinkt dat als jou? Dan zit je goed.", "Kato", "img/kato.jpg"], ["Wat maakt ons anders van concurrenten?", "Bij een groot bureau ben je één van de velen. Bij ons één aanspreekpunt die jouw business door en door kent. Geen standaardpakketten, geen doorschuiven naar een juniors. Wel collega's die zich focussen op jouw resultaat.", "Ruben", "img/ruben.jpg"], ["Maken jullie gebruik van AI?", "Ja, we gebruiken AI als werkinstrument — voor data-analyse, advertentie-inspiratie en het sneller testen van ideeën. Toch blijven onze ervaring en strategische aanpak de basis van elk marketingplan.", "Kato", "img/kato.jpg"]], chips = document.getElementById('faqChips'), log = document.getElementById('faqLog');
   if (!chips) return;
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function show(i) {
