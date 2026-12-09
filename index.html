@@ -23,6 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@1,800&display=swap">
+<link rel="icon" type="image/svg+xml" href="img/favicon-wildstroom.svg">
 <style>
 /* Layout: inhoud bepaalt de vorm. Hero met bewijs, probleem -> oplossing,
    kanalen als gelijkwaardige kaarten, content als aparte brede kaart,
@@ -107,6 +109,12 @@ p { margin: 0; }
 .topbar .wrap { display: flex; justify-content: flex-end; gap: var(--s4); padding-block: 10px; }
 .topbar a, .topbar span { text-decoration: none; color: var(--text); display: inline-flex; align-items: center; gap: var(--s1); }
 .topbar a:hover { color: var(--primary); }
+/* 09/12: slogan links in de bovenste balk, met pulserend geel bolletje (optie 5) */
+.topbar .tb-slogan { margin-right: auto; color: var(--text); font-weight: 400; gap: 10px; }
+.topbar .tb-pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; }
+.topbar .tb-pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--yellow); animation: tbPulse 1.8s ease-out infinite; }
+@keyframes tbPulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .topbar .tb-pulse::after { animation: none; opacity: 0; } }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
 .dot.y { background: var(--yellow); } .dot.r { background: var(--red); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: 18px; }
@@ -117,6 +125,10 @@ p { margin: 0; }
 .brand-mark i:nth-child(2) { background: var(--red); }
 .brand-mark i:nth-child(3) { background: var(--yellow); }
 .brand-mark i:nth-child(4) { background: var(--primary-deep); border-radius: 4px 4px 50% 4px; }
+/* 09/12: logo Wildstroom (optie 06: gele tegel + inktbliksem, Plus Jakarta Sans ExtraBold Italic) */
+svg.brand-mark { display: block; width: 36px; height: 36px; flex: none; }
+.chat-logo svg.brand-mark { width: 26px; height: 26px; }
+.brand-word { font-family: "Plus Jakarta Sans", var(--font); font-style: italic; font-weight: 800; font-size: 25px; letter-spacing: -0.02em; color: var(--ink); line-height: 1; }
 .menu { display: flex; align-items: center; gap: var(--s4); list-style: none; margin: 0; padding: 0; }
 .menu a { text-decoration: none; color: var(--text); font-size: 17px; font-weight: 500; }
 .menu a:hover { color: var(--primary); }
@@ -680,6 +692,7 @@ img.lz-in { animation: lzIn .45s ease both; }
 <header class="site-header" id="top">
   <div class="topbar">
     <div class="wrap">
+      <span class="tb-slogan"><span class="tb-pulse" aria-hidden="true"></span>Online adverteren voor kmo's, vanuit Gent</span>
       <a href="tel:+32483082477"><span class="dot r"></span>0483/082.477</a>
       <a href="mailto:info@studiorover.be"><span class="dot"></span>info@studiorover.be</a>
       <span><span class="dot y"></span>Gent</span>
@@ -687,7 +700,7 @@ img.lz-in { animation: lzIn .45s ease both; }
   </div>
   <nav class="nav" aria-label="Hoofdmenu">
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Wilko, naar de homepage"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Wilko</a>
+      <a class="brand" href="index.html" aria-label="Wildstroom, naar de homepage"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ffd600"/><path d="M36 10 L18 36 H30 L26 54 L46 26 H34 Z" fill="#14142b" stroke="#14142b" stroke-width="3" stroke-linejoin="round"/></svg><span class="brand-word">Wildstroom</span></a>
       <ul class="menu" id="menu" hidden>
         <li><a href="over-ons.html">Over ons</a></li>
         <li class="has-drop">
@@ -989,7 +1002,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           <a class="wa" href="https://wa.me/32483082477?text=Hoi%20Kato%20en%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
         </div>
         <div class="chat">
-          <div class="chat-top"><span class="chat-logo" aria-hidden="true"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><div><strong>Wilko</strong><span>Kato &amp; Ruben</span></div></div>
+          <div class="chat-top"><span class="chat-logo" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ffd600"/><path d="M36 10 L18 36 H30 L26 54 L46 26 H34 Z" fill="#14142b" stroke="#14142b" stroke-width="3" stroke-linejoin="round"/></svg></span><div><strong>Wildstroom</strong><span>Kato &amp; Ruben</span></div></div>
           <div class="chat-log" id="faqLog" aria-live="polite"></div>
         </div>
       </div>
@@ -1060,7 +1073,7 @@ img.lz-in { animation: lzIn .45s ease both; }
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="Wilko, naar de homepage"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Wilko</a>
+        <a class="brand" href="index.html" aria-label="Wildstroom, naar de homepage"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ffd600"/><path d="M36 10 L18 36 H30 L26 54 L46 26 H34 Z" fill="#14142b" stroke="#14142b" stroke-width="3" stroke-linejoin="round"/></svg><span class="brand-word">Wildstroom</span></a>
         <address>Zandberg 7, B.001<br>9000 Gent</address>
       </div>
       <div>
