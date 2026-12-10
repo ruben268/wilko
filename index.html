@@ -217,6 +217,20 @@ svg.brand-mark { display: block; width: 36px; height: 36px; flex: none; }
 .hero-checks li { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.4; }
 .hero-checks li::before { content: ""; flex: none; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3aff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat; }
 @media (max-width: 560px) { .hero-checks { grid-template-columns: 1fr; } }
+/* 10/12: vormen in het blauwe vlak (naar Home V1 van de template, optie A2 met geel).
+   De laag valt precies samen met het blauwe vlak: rechts tot de rand, boven en onder tot de hero. */
+.hero { container-type: inline-size; }
+.hero-shapes { position: absolute; z-index: 0; top: 0; bottom: 0; right: 0; overflow: hidden; pointer-events: none; container-type: size;
+  --wi: calc(min(100cqw, var(--max) + 48px) - 32px);
+  --hvw: min(calc((var(--wi) - 64px) / 2.05), 520px);
+  width: calc((100cqw - min(100cqw, var(--max) + 48px)) / 2 + 16px + .64 * var(--hvw)); }
+.hero-shapes i { position: absolute; display: block; }
+.hero-shapes .hs-q { width: 34cqh; height: 34cqh; right: calc(34cqh * .55); top: 10cqh; background: var(--red); border-radius: 100% 0 0 0; }
+.hero-shapes .hs-h { width: 34cqh; height: 68cqh; right: calc(34cqh * .55 - 34cqh); top: 10cqh; background: var(--primary-deep); border-radius: 0 34cqh 34cqh 0; }
+.hero-shapes .hs-y { --d: min(30cqh, 70cqw); width: var(--d); height: calc(var(--d) / 2); left: min(6cqh, 8cqw); bottom: 0; background: var(--yellow); border-radius: var(--d) var(--d) 0 0; }
+@media (max-width: 991px) {
+  .hero-shapes { top: auto; --hvw: min(100cqw - 32px, 440px); width: calc(100cqw - 16px - .3 * var(--hvw)); height: calc(var(--hvw) * 500 / 520 * .8 + var(--s8)); }
+}
 /* Logobalk: apart blok onder de hero, gescheiden door een fijne lijn */
 .platforms-band { border-top: 1px solid var(--line); padding-block: var(--s6); }
 .platforms { display: flex; flex-direction: column; align-items: center; gap: var(--s3); text-align: center; }
@@ -384,7 +398,7 @@ svg.brand-mark { display: block; width: 36px; height: 36px; flex: none; }
 .btn-avatar .av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid rgba(255,255,255,.85); display: block; }
 .btn-avatar .av::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: #22c55e; border: 2px solid var(--primary); transition: border-color .2s; }
 .btn-avatar:hover .av::after { border-color: var(--primary-dark); }
-.nav-cta.btn-avatar { padding: 5px 20px 5px 5px; gap: 10px; border-radius: 999px; } /* in het menu volledig afgerond */
+.nav-cta.btn-avatar { padding: 5px 20px 5px 5px; gap: 10px; border-radius: 10px; } /* 10/12: zelfde hoeken als de andere knoppen */
 .nav-cta.btn-avatar .av { width: 36px; height: 36px; }
 .nav-cta.btn-avatar .av::after { width: 11px; height: 11px; }
 /* Twee gezichten: één foto van ons aan het werk */
@@ -694,7 +708,7 @@ img.lz-in { animation: lzIn .45s ease both; }
     <div class="wrap">
       <span class="tb-slogan"><span class="tb-pulse" aria-hidden="true"></span>Online adverteren voor kmo's</span>
       <a href="tel:+32483082477"><span class="dot r"></span>0483/082.477</a>
-      <a href="mailto:info@studiorover.be"><span class="dot"></span>info@studiorover.be</a>
+      <a href="mailto:info@wildstroom.be"><span class="dot"></span>info@wildstroom.be</a>
       <span><span class="dot y"></span>Gent</span>
     </div>
   </div>
@@ -748,7 +762,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           </ul>
         </div>
         <div class="hero-visual">
-          <span class="q1"></span><span class="q2"></span>
+          
           <img class="dash" src="img/hero-dashboard.svg?v=2" alt="" aria-hidden="true">
           <div class="team-card">
             <span class="team-label">Jouw team</span>
@@ -758,6 +772,7 @@ img.lz-in { animation: lzIn .45s ease both; }
         </div>
       </div>
     </div>
+    <span class="hero-shapes" aria-hidden="true"><i class="hs-q"></i><i class="hs-h"></i><i class="hs-y"></i></span>
   </section>
 
   <!-- Platformen: apart blok -->
@@ -964,7 +979,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           <ul class="checks">
             <li><span><b>Rechtstreeks contact</b>Je spreekt de mensen die je campagnes op de voet volgen.</span></li>
             <li><span><b>Snel geschakeld</b>Een klein team beslist kort op de bal, zonder vergaderrondes.</span></li>
-            <li><span><b>Scherp geprijsd</b>Geen dure kantoren of lagen overhead. Dat merk je aan de factuur.</span></li>
+            <li><span><b>Scherp geprijsd</b>Geen dure kantoren of onnodige overhead. Dat merk je aan de factuur.</span></li>
           </ul>
           <div class="btn-row"><a class="btn btn-primary" href="over-ons.html">Leer ons kennen</a></div>
         </div>
@@ -1227,4 +1242,17 @@ img.lz-in { animation: lzIn .45s ease both; }
 })();
 </script>
 </body></html>
+<script>
+/* 10/12: laag met de herovormen exact even breed maken als het blauwe vlak (CSS-berekening is de terugval) */
+(function(){
+  var hero=document.querySelector('.hero'), hv=hero&&hero.querySelector('.hero-visual'), sh=hero&&hero.querySelector('.hero-shapes');
+  if(!sh) return;
+  function fit(){
+    var l=hv.getBoundingClientRect().left+parseFloat(getComputedStyle(hv,'::before').left);
+    sh.style.width=Math.max(0,hero.getBoundingClientRect().right-l)+'px';
+  }
+  fit(); addEventListener('resize',fit); addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
 </body></html>
