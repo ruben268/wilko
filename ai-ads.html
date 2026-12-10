@@ -1491,7 +1491,7 @@ img.lz-in { animation: lzIn .45s ease both; }
             </div>
             <div class="field full"><label for="f-bericht">Bericht</label><textarea id="f-bericht" name="bericht" placeholder="Met wat kunnen we jullie van dienst zijn …"></textarea></div>
             <button class="btn btn-primary btn-send" type="submit">Verstuur <svg class="plane" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5"/><path d="m21.5 2.5-7 19-4-8-8-4 19-7Z"/></svg></button>
-            <p class="form-done" id="form-done" hidden>Bedankt alvast voor je bericht. Doorgaans reageren we binnen 1 werkdag. (Testversie: er werd niets verstuurd.)</p>
+            <p class="form-done" id="form-done" hidden>Bedankt alvast voor je bericht. Doorgaans reageren we binnen 1 werkdag.</p>
           </form>
         </div>
         <aside class="cph" aria-labelledby="ways-title">
@@ -1695,6 +1695,41 @@ img.lz-in { animation: lzIn .45s ease both; }
     if (io) io.observe(c);
     c.addEventListener('mouseenter', function () { play(m); });
   });
+})();
+</script>
+<script>
+/* 10/12: contactformulier verstuurt via Web3Forms (key van ruben@shorrt.be, formulier "Wildstroom website") */
+(function () {
+  var KEY = '57b061e6-5bb7-4f45-b376-99db5c627a25';
+  var cf = document.getElementById('contact-form'); if (!cf) return;
+  var done = document.getElementById('form-done');
+  var hp = document.createElement('input'); hp.type = 'checkbox'; hp.name = 'botcheck'; hp.tabIndex = -1; hp.setAttribute('aria-hidden', 'true'); hp.style.display = 'none'; cf.appendChild(hp);
+  var err = document.createElement('p'); err.className = 'form-done form-err'; err.setAttribute('role', 'alert'); err.hidden = true;
+  err.style.background = '#ffeeee';
+  if (done) done.parentNode.insertBefore(err, done); else cf.appendChild(err);
+  function fail(t) { err.textContent = t; err.hidden = false; }
+  window.addEventListener('submit', function (e) {
+    if (e.target !== cf) return;
+    e.preventDefault(); e.stopPropagation();
+    if (hp.checked) return;
+    var naam = (cf.elements.naam.value || '').trim(), mail = (cf.elements.email.value || '').trim();
+    err.hidden = true; if (done) done.hidden = true;
+    if (!naam || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { fail('Vul je naam en een geldig e-mailadres in.'); return; }
+    var sb = cf.querySelector('.btn-send'); if (sb) sb.disabled = true;
+    var pagina = document.title.split(' | ')[0];
+    var data = { access_key: KEY, subject: 'Nieuwe aanvraag via wildstroom.be (' + pagina + ')', from_name: 'Website Wildstroom', replyto: mail, name: naam };
+    [].forEach.call(cf.elements, function (el) { if (el.name && el.name !== 'botcheck' && el.value) data[el.name.charAt(0).toUpperCase() + el.name.slice(1)] = el.value.trim(); });
+    data.Pagina = location.href.split('#')[0];
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (sb) sb.disabled = false;
+        if (!j.success) throw new Error(j.message || 'fout');
+        if (sb) { sb.classList.remove('sent'); void sb.offsetWidth; sb.classList.add('sent'); }
+        cf.reset(); hp.checked = false; if (done) done.hidden = false;
+      })
+      .catch(function () { if (sb) sb.disabled = false; fail('Versturen lukte niet. Probeer het opnieuw, of mail ons op info@wildstroom.be.'); });
+  }, true);
 })();
 </script>
 </body>
