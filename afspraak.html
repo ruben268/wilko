@@ -829,6 +829,7 @@ img.lz-in { animation: lzIn .45s ease both; }
 .ap-cal > p.sub { margin-top: 6px; font-size: 16px; line-height: 1.6; }
 .ap-cal-frame { margin-top: var(--s3); min-height: 520px; width: 100%; overflow: auto; }
 .ap-cal-load { color: var(--muted); font-size: 15px; padding: var(--s4) 0; text-align: center; }
+.ap-cal-frame:has(iframe) .ap-cal-load, .ap-cal-frame:has(cal-inline) .ap-cal-load { display: none; }
 .ap-cal-alt { margin-top: var(--s2); font-size: 14px; color: var(--muted); line-height: 1.5; }
 .ap-cal-alt a { color: var(--primary); text-underline-offset: 3px; }
 </style>
