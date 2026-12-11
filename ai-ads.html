@@ -1360,6 +1360,22 @@ img.lz-in { animation: lzIn .45s ease both; }
         chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       });
     });
+    /* 11/12: kader even hoog als het langste voorbeeld, zodat het niet verspringt */
+    var body = root.querySelector('.aid-body'), fields = root.querySelectorAll('[data-f]');
+    function lock() {
+      if (!body) return;
+      var keep = [].map.call(fields, function (el) { return el.textContent; }), max = 0;
+      body.style.minHeight = '';
+      Object.keys(S).forEach(function (k) {
+        fields.forEach(function (el) { el.textContent = S[k][el.dataset.f]; });
+        max = Math.max(max, body.offsetHeight);
+      });
+      fields.forEach(function (el, i) { el.textContent = keep[i]; });
+      body.style.minHeight = max + 'px';
+    }
+    lock();
+    window.addEventListener('resize', lock);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
   })();
   </script>
 
@@ -1441,7 +1457,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           <span class="eyebrow">Veelgestelde vragen</span>
           <h2 id="faq-title">Vraag het gewoon</h2>
           <div class="chips" id="faqChips"><button type="button" data-i="0" aria-pressed="true">Wat zijn AI-advertenties?</button><button type="button" data-i="1" aria-pressed="false">Kan dat al in België?</button><button type="button" data-i="2" aria-pressed="false">Ziet het bedrijf mijn gesprekken?</button><button type="button" data-i="3" aria-pressed="false">Zit ik lang vast aan een contract?</button></div>
-          <a class="wa" href="https://wa.me/32483082477?text=Hoi%20Kato%20en%20Ruben%2C%20ik%20heb%20een%20vraag%20over%20AI%20Ads%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
+          <a class="wa" href="https://wa.me/32483082477?text=Hey%20Ruben%2C%20ik%20heb%20een%20vraag%20over%20AI-advertenties%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
         </div>
         <div class="chat">
           <div class="chat-top"><span class="chat-logo" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ffd600"/><path d="M36 10 L18 36 H30 L26 54 L46 26 H34 Z" fill="#14142b" stroke="#14142b" stroke-width="3" stroke-linejoin="round"/></svg></span><div><strong>Wildstroom</strong><span>Kato &amp; Ruben</span></div></div>
@@ -1500,8 +1516,8 @@ img.lz-in { animation: lzIn .45s ease both; }
             <h3 id="ways-title">Liever meteen praten?</h3>
             <div class="cph-acts">
               <a class="cph-vc" href="afspraak.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg></i><span><b>Plan een videocall</b><small>30 min., kies zelf een moment</small></span></a>
-              <a class="cph-wa" href="https://wa.me/32483082477?text=Hoi%20Kato%20en%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path fill="currentColor" d="M9.1 7.6c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.4 0 .6l-.5.6c-.1.2-.2.3 0 .6.5.9 1.2 1.6 2.1 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.5.4-1.2.6-2 .4-1.6-.4-3-1.4-4.1-2.6-.9-1-1.6-2.1-1.8-3.3-.1-.8.2-1.5.7-1.9.3-.3.6-.4 1-.4Z"/></svg></i><span><b>Stuur een WhatsApp</b><small>Snel een vraag stellen</small></span></a>
-              <a href="mailto:info@wildstroom.be"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>info@wildstroom.be</b><small>Mail ons</small></span></a>
+              <a class="cph-wa" href="https://wa.me/32483082477?text=Hey%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path fill="currentColor" d="M9.1 7.6c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.4 0 .6l-.5.6c-.1.2-.2.3 0 .6.5.9 1.2 1.6 2.1 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.5.4-1.2.6-2 .4-1.6-.4-3-1.4-4.1-2.6-.9-1-1.6-2.1-1.8-3.3-.1-.8.2-1.5.7-1.9.3-.3.6-.4 1-.4Z"/></svg></i><span><b>Stuur een WhatsApp</b><small>Snel een vraag stellen</small></span></a>
+              <a href="mailto:ruben@wildstroom.be"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>ruben@wildstroom.be</b><small>Mail ons</small></span></a>
               <a href="tel:+32483082477"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></i><span><b>0483/082.477</b><small>Bel ons</small></span></a>
             </div>
           </div>
