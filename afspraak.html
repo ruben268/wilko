@@ -823,6 +823,14 @@ img.lz-in { animation: lzIn .45s ease both; }
 .drop li.cc img, .drop li.cc a:hover img { background: #fff; }
 .drop li.cc a:hover, .drop li.cc a:focus-visible { background: #dbe3ff; }
 @media (min-width: 992px) { .drop { gap: 10px 14px; } .drop .drop-foot { margin-top: 4px; } }
+
+/* 11/12: Cal.com-agenda in de boekingskaart */
+.ap-cal h2 { font-size: clamp(24px, 2.2vw, 28px); line-height: 1.25; }
+.ap-cal > p.sub { margin-top: 6px; font-size: 16px; line-height: 1.6; }
+.ap-cal-frame { margin-top: var(--s3); min-height: 520px; width: 100%; overflow: auto; }
+.ap-cal-load { color: var(--muted); font-size: 15px; padding: var(--s4) 0; text-align: center; }
+.ap-cal-alt { margin-top: var(--s2); font-size: 14px; color: var(--muted); line-height: 1.5; }
+.ap-cal-alt a { color: var(--primary); text-underline-offset: 3px; }
 </style>
 <script>
 /* Nieuwe pagina begint altijd bovenaan, tenzij de link naar een sectie (#...) wijst (12/11) */
@@ -897,57 +905,11 @@ img.lz-in { animation: lzIn .45s ease both; }
           <div class="ap-host"><img src="img/ruben.jpg?v=lc1" alt=""><div><strong>Je praat met Ruben</strong><span>Concept &amp; strategie bij Wildstroom</span></div></div>
         </div>
 
-        <div class="ap-book" id="plannen" aria-live="polite">
-          <div class="ap-progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-
-          <!-- Stap 1: onderwerp + moment -->
-          <div class="ap-step" id="ap-s1">
-            <h2>Kies een moment</h2>
-            <p class="sub">Alle tijden zijn Belgische tijd.</p>
-            <span class="ap-q" id="ap-q-topic">Waarover wil je praten?</span>
-            <div class="ap-pills" id="ap-topic" role="group" aria-labelledby="ap-q-topic">
-              <button type="button" aria-pressed="false">Google</button>
-              <button type="button" aria-pressed="false">Facebook &amp; Instagram</button>
-              <button type="button" aria-pressed="false">LinkedIn</button>
-              <button type="button" aria-pressed="false">YouTube</button>
-              <button type="button" aria-pressed="false">AI-advertenties</button>
-              <button type="button" aria-pressed="false">Content creatie</button>
-              <button type="button" aria-pressed="false">Ik weet het nog niet</button>
-            </div>
-            <div class="ap-month"><span class="ap-q" id="ap-q-day">Kies een dag</span><span id="ap-month"></span></div>
-            <div class="ap-days" id="ap-days" role="group" aria-labelledby="ap-q-day"></div>
-            <span class="ap-q" id="ap-q-time">Kies een uur</span>
-            <div class="ap-times" id="ap-times" role="group" aria-labelledby="ap-q-time"></div>
-            <p class="ap-hint" id="ap-hint">Kies eerst een dag.</p>
-            <button class="btn btn-primary ap-next" id="ap-to2" type="button" disabled>Volgende</button>
-          </div>
-
-          <!-- Stap 2: gegevens -->
-          <div class="ap-step" id="ap-s2" hidden>
-            <h2>Nog even je gegevens</h2>
-            <div class="ap-chosen"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="ap-sum"></span></div><button type="button" id="ap-back">Wijzig</button></div>
-            <form class="form" id="ap-form" novalidate>
-              <div class="field"><label for="ap-naam">Naam *</label><input id="ap-naam" autocomplete="name" required></div>
-              <div class="field"><label for="ap-bedrijf">Bedrijf</label><input id="ap-bedrijf" autocomplete="organization"></div>
-              <div class="field"><label for="ap-mail">E-mailadres *</label><input id="ap-mail" type="email" autocomplete="email" placeholder="naam@bedrijf.be" required></div>
-              
-              <div class="field"><label for="ap-tel">Telefoon</label><input id="ap-tel" type="tel" autocomplete="tel" placeholder="0455/123.456"></div>
-              <div class="field full"><label for="ap-vraag">Wat wil je zeker bespreken?</label><textarea id="ap-vraag" placeholder="Bijvoorbeeld: we adverteren al op Facebook, maar het levert weinig op."></textarea></div>
-              <p class="ap-error" id="ap-error" role="alert" hidden>Vul je naam en een geldig e-mailadres in.</p>
-              <button class="btn btn-primary" type="submit">Bevestig mijn afspraak</button>
-              <p class="ap-privacy">We gebruiken je gegevens enkel om dit gesprek in te plannen. Geen nieuwsbrief.</p>
-            </form>
-          </div>
-
-          <!-- Stap 3: bevestigd -->
-          <div class="ap-step ap-done" id="ap-s3" hidden>
-            <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <h2 id="ap-done-title">Tot dan!</h2>
-            <p>Je krijgt zo meteen een bevestiging met de link naar de videocall.</p>
-            <div class="ap-chosen"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="ap-sum2"></span></div></div>
-            <div class="btn-row"><a class="btn btn-secondary" href="index.html">Terug naar de homepage</a></div>
-            <p class="ap-test">(Testversie: er werd niets geboekt.)</p>
-          </div>
+        <div class="ap-book ap-cal" id="plannen">
+          <h2>Kies een moment</h2>
+          <p class="sub">Alle tijden zijn Belgische tijd. Je krijgt meteen een bevestiging met de link naar de videocall.</p>
+          <div class="ap-cal-frame" id="ap-cal-inline"><p class="ap-cal-load">De agenda wordt geladen…</p></div>
+          <p class="ap-cal-alt">Laadt de agenda niet? <a href="https://cal.com/ruben-persoons-kxumsv/adviesgesprek" target="_blank" rel="noopener">Open hem in een nieuw venster</a>.</p>
         </div>
       </div>
     </div>
@@ -1116,75 +1078,13 @@ img.lz-in { animation: lzIn .45s ease both; }
 })();
 </script>
 <script>
-/* Plan een afspraak: testversie van de planner (16/11). Live te vervangen door of te koppelen aan een echte agendatool. */
+/* 11/12: afspraakplanner via Cal.com (gratis account, gekoppeld aan Google Agenda ruben@shorrt.be). Vervangt de testplanner van 16/11. */
+(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 (function () {
-  var book = document.getElementById('plannen'); if (!book) return;
-  var DAYS = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
-  var MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
-  var MSHORT = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
-  var DLONG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
-  var SLOTS = ['09:30', '10:00', '11:00', '11:30', '13:30', '14:00', '15:00', '16:00'];
-  var state = { topic: '', day: null, time: '' };
-  var daysEl = document.getElementById('ap-days'), timesEl = document.getElementById('ap-times');
-  var hint = document.getElementById('ap-hint'), next = document.getElementById('ap-to2');
-  var s1 = document.getElementById('ap-s1'), s2 = document.getElementById('ap-s2'), s3 = document.getElementById('ap-s3');
-  var bars = book.querySelectorAll('.ap-progress i');
-
-  function press(group, btn) { [].forEach.call(group.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
-  function check() { next.disabled = !(state.day && state.time); }
-  function step(n) {
-    s1.hidden = n !== 1; s2.hidden = n !== 2; s3.hidden = n !== 3;
-    [].forEach.call(bars, function (b, i) { b.classList.toggle('on', i < n); });
-    if (window.innerWidth < 992) book.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  }
-  function label(d) { return DLONG[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' om ' + state.time; }
-
-  // Onderwerp
-  var topic = document.getElementById('ap-topic');
-  topic.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; press(topic, b); state.topic = b.textContent; });
-
-  // Volgende 10 werkdagen, vanaf morgen
-  var d = new Date(); d.setHours(0, 0, 0, 0); var list = [];
-  while (list.length < 10) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6) list.push(new Date(d)); }
-  document.getElementById('ap-month').textContent = MONTHS[list[0].getMonth()] + (list[9].getMonth() !== list[0].getMonth() ? ' – ' + MONTHS[list[9].getMonth()] : '');
-  list.forEach(function (day) {
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<small>' + DAYS[day.getDay()] + '</small><b>' + day.getDate() + '</b><span>' + MSHORT[day.getMonth()] + '</span>';
-    b.setAttribute('aria-label', DLONG[day.getDay()] + ' ' + day.getDate() + ' ' + MONTHS[day.getMonth()]);
-    b.addEventListener('click', function () { press(daysEl, b); state.day = day; state.time = ''; renderTimes(day); check(); });
-    daysEl.appendChild(b);
-  });
-
-  // Uren (testversie: enkele uren staan "bezet")
-  function renderTimes(day) {
-    timesEl.innerHTML = '';
-    SLOTS.forEach(function (t, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
-      if ((day.getDate() * 3 + i * 5) % 7 === 0 || (day.getDay() === 5 && i > 5)) { b.disabled = true; b.setAttribute('aria-label', t + ', bezet'); }
-      b.addEventListener('click', function () { press(timesEl, b); state.time = t; check(); });
-      timesEl.appendChild(b);
-    });
-    hint.textContent = 'Doorgestreepte uren zijn al volzet.';
-  }
-  renderTimes(list[0]); [].forEach.call(timesEl.querySelectorAll('button'), function (b) { b.disabled = true; b.removeAttribute('aria-label'); b.style.textDecoration = 'none'; }); hint.textContent = 'Kies eerst een dag.';
-
-  next.addEventListener('click', function () {
-    if (next.disabled) return;
-    document.getElementById('ap-sum').textContent = label(state.day).replace(/^./, function (c) { return c.toUpperCase(); }) + (state.topic ? ' · ' + state.topic : '');
-    step(2); document.getElementById('ap-naam').focus({ preventScroll: true });
-  });
-  document.getElementById('ap-back').addEventListener('click', function () { step(1); });
-
-  document.getElementById('ap-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var naam = document.getElementById('ap-naam').value.trim(), mail = document.getElementById('ap-mail').value.trim();
-    var err = document.getElementById('ap-error');
-    if (!naam || mail.indexOf('@') < 1) { err.hidden = false; return; }
-    err.hidden = true;
-    document.getElementById('ap-done-title').textContent = 'Tot dan, ' + naam.split(' ')[0] + '!';
-    document.getElementById('ap-sum2').textContent = document.getElementById('ap-sum').textContent;
-    step(3);
-  });
+  if (!document.getElementById('ap-cal-inline')) return;
+  Cal("init", "adviesgesprek", { origin: "https://app.cal.com" });
+  Cal.ns.adviesgesprek("inline", { elementOrSelector: "#ap-cal-inline", calLink: "ruben-persoons-kxumsv/adviesgesprek", config: { layout: "month_view", theme: "light" } });
+  Cal.ns.adviesgesprek("ui", { theme: "light", layout: "month_view", hideEventTypeDetails: true, cssVarsPerTheme: { light: { "cal-brand": "#4a3aff" } } });
 })();
 </script>
 
@@ -1192,7 +1092,7 @@ img.lz-in { animation: lzIn .45s ease both; }
 <script>
 /* FAQ-chat */
 (function () {
-  var F = [["Kost dit gesprek iets?", "Nee. Het gesprek is gratis en je zit nergens aan vast. Pas als je met ons verder wil, maken we een voorstel op.", "Ruben", "img/ruben.jpg?v=lc1"], ["Moet ik iets voorbereiden?", "Niet nodig. Heb je al advertenties lopen, zorg dan dat je kan inloggen in je account. Dan kijken we er samen naar.", "Ruben", "img/ruben.jpg?v=lc1"], ["Kan het ook telefonisch of op kantoor?", "Zeker. Laat het weten in het vakje “Wat wil je zeker bespreken?”, dan passen we het aan.", "Ruben", "img/ruben.jpg?v=lc1"], ["En als het moment toch niet past?", "In je bevestigingsmail staat een link om je afspraak te verzetten of te annuleren.", "Ruben", "img/ruben.jpg?v=lc1"]], chips = document.getElementById('faqChips'), log = document.getElementById('faqLog');
+  var F = [["Kost dit gesprek iets?", "Nee. Het gesprek is gratis en je zit nergens aan vast. Pas als je met ons verder wil, maken we een voorstel op.", "Ruben", "img/ruben.jpg?v=lc1"], ["Moet ik iets voorbereiden?", "Niet nodig. Heb je al advertenties lopen, zorg dan dat je kan inloggen in je account. Dan kijken we er samen naar.", "Ruben", "img/ruben.jpg?v=lc1"], ["Kan het ook telefonisch of op kantoor?", "Zeker. Laat het weten in het vakje “Aanvullende notities” als je je afspraak boekt, dan passen we het aan.", "Ruben", "img/ruben.jpg?v=lc1"], ["En als het moment toch niet past?", "In je bevestigingsmail staat een link om je afspraak te verzetten of te annuleren.", "Ruben", "img/ruben.jpg?v=lc1"]], chips = document.getElementById('faqChips'), log = document.getElementById('faqLog');
   if (!chips) return;
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function show(i) {
