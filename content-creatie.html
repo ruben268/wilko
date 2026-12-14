@@ -922,6 +922,41 @@ img.lz-in { animation: lzIn .45s ease both; }
 .drop li.cc a:hover, .drop li.cc a:focus-visible { background: #dbe3ff; }
 @media (min-width: 992px) { .drop { gap: 10px 14px; } .drop .drop-foot { margin-top: 4px; } }
 </style>
+<style id="mobiel">
+/* 14/12: compactere gsm-versie (keuzes uit de mobiele keuzetool). Enkel onder 768 px; desktop blijft ongewijzigd. */
+.faq-acc { display: none; } /* uitklapbare vragen: enkel op gsm, desktop houdt de chat */
+@media (max-width: 767px) {
+  :root { --section-y: 48px; }
+  :root .chips, :root .faq .chat { display: none; }
+  :root .faq-acc { display: block; margin-top: 8px; border-top: 1px solid var(--line); }
+  .faq-acc details { border-bottom: 1px solid var(--line); }
+  .faq-acc summary { list-style: none; cursor: pointer; font: 500 18px/1.35 var(--font); color: var(--ink); padding: 16px 30px 16px 2px; position: relative; }
+  .faq-acc summary::-webkit-details-marker { display: none; }
+  .faq-acc summary::after { content: "+"; position: absolute; right: 4px; top: 13px; font-size: 22px; color: var(--primary); }
+  .faq-acc details[open] summary { color: var(--primary); font-weight: 600; }
+  .faq-acc details[open] summary::after { content: "–"; }
+  .faq-acc p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; }
+  :root .wa { margin-top: 20px; }
+  :root .cph .cph-img, :root .cph .cph-tint, :root .cph::before { display: none; }
+  :root .cph { min-height: 0; }
+  :root .field:has(#f-bron) { display: none; }
+  :root .footer { padding-block: 36px 24px; }
+  :root .footer-grid > div:nth-child(2), :root .footer-grid > div:nth-child(3) { display: none; }
+  :root .footer-grid { gap: 20px; }
+  :root .call-visual { display: none; }
+  :root .make-ph, :root .make-ph.fd { aspect-ratio: 16 / 9; }
+  :root .make p { font-size: 16px; }
+  :root .work:has(#moreRow:not([hidden])) .wk:nth-child(n+5) { display: none; }
+  :root .cb-why-grid { gap: 10px; }
+  :root .cb-why-grid article { padding: 16px 18px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; }
+  :root .cb-ic { width: 44px; height: 44px; margin: 0; grid-row: 1 / 3; border-radius: 12px; }
+  :root .cb-why-grid h3 { font-size: 18px; margin: 0; grid-column: 2; }
+  :root .cb-why-grid p { font-size: 15px; line-height: 1.5; grid-column: 2; }
+  /* foto's: formaat en uitsnede op gsm */
+  .make-grid > .make:nth-child(1) .make-ph img { object-position: 50% 22% !important; }
+  .make-grid > .make:nth-child(3) .make-ph img { object-position: 50% 27% !important; }
+}
+</style>
 <script>
 /* Nieuwe pagina begint altijd bovenaan, tenzij de link naar een sectie (#...) wijst (12/11) */
 (function () {
@@ -1094,6 +1129,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           <span class="eyebrow">Veelgestelde vragen</span>
           <h2 id="faq-title">Vraag het gewoon</h2>
           <div class="chips" id="faqChips"><button type="button" data-i="0" aria-pressed="true">Hoeveel kost een videoproductie?</button><button type="button" data-i="1" aria-pressed="false">Enkel de video, zonder advertentiebeheer?</button><button type="button" data-i="2" aria-pressed="false">Wat als ik niet weet wat ik nodig heb?</button><button type="button" data-i="3" aria-pressed="false">Waarom adverteren met video's?</button></div>
+          <div class="faq-acc"><details name="faq" open><summary>Hoeveel kost een videoproductie?</summary><p>Dat hangt af van het soort video: een korte testimonial, een animatie of een uitgebreidere bedrijfsvideo. Reken op een budget vanaf 1500 euro. We bekijken samen je doel, stijl en wensen en maken een voorstel dat past binnen je budget.</p></details><details name="faq"><summary>Enkel de video, zonder advertentiebeheer?</summary><p>Ja, dat kan. Niet elke video is een advertentie: soms is het een uitlegvideo voor je website, een bedrijfsfilm of content voor je organische sociale media. We maken de content op maat van het doel.</p></details><details name="faq"><summary>Wat als ik niet weet wat ik nodig heb?</summary><p>Geen probleem, daarvoor schakel je ons net in. We stellen de juiste vragen en vertalen jouw situatie naar een concreet plan. Een creatieve briefing hoef je niet klaar te hebben: een goed gesprek is genoeg om te starten.</p></details><details name="faq"><summary>Waarom adverteren met video&#x27;s?</summary><p>Video is de meest impactvolle manier om je boodschap over te brengen en een emotionele band te maken met je doelgroep. Het verhoogt de betrokkenheid, verbetert je vindbaarheid en zet kijkers sneller om in klanten.</p></details></div>
           <a class="wa" href="https://wa.me/32483082477?text=Hey%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
         </div>
         <div class="chat">

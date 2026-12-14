@@ -1204,6 +1204,58 @@ img.lz-in { animation: lzIn .45s ease both; }
 @media (max-width: 991px) { .ais-tiles { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .ais-tiles { grid-template-columns: 1fr; } }
 </style>
+<style id="mobiel">
+/* 14/12: compactere gsm-versie (keuzes uit de mobiele keuzetool). Enkel onder 768 px; desktop blijft ongewijzigd. */
+.faq-acc { display: none; } /* uitklapbare vragen: enkel op gsm, desktop houdt de chat */
+@media (max-width: 767px) {
+  :root { --section-y: 48px; }
+  :root .chips, :root .faq .chat { display: none; }
+  :root .faq-acc { display: block; margin-top: 8px; border-top: 1px solid var(--line); }
+  .faq-acc details { border-bottom: 1px solid var(--line); }
+  .faq-acc summary { list-style: none; cursor: pointer; font: 500 18px/1.35 var(--font); color: var(--ink); padding: 16px 30px 16px 2px; position: relative; }
+  .faq-acc summary::-webkit-details-marker { display: none; }
+  .faq-acc summary::after { content: "+"; position: absolute; right: 4px; top: 13px; font-size: 22px; color: var(--primary); }
+  .faq-acc details[open] summary { color: var(--primary); font-weight: 600; }
+  .faq-acc details[open] summary::after { content: "–"; }
+  .faq-acc p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; }
+  :root .wa { margin-top: 20px; }
+  :root .cph .cph-img, :root .cph .cph-tint, :root .cph::before { display: none; }
+  :root .cph { min-height: 0; }
+  :root .field:has(#f-bron) { display: none; }
+  :root .footer { padding-block: 36px 24px; }
+  :root .footer-grid > div:nth-child(2), :root .footer-grid > div:nth-child(3) { display: none; }
+  :root .footer-grid { gap: 20px; }
+  :root .call-visual { display: none; }
+  :root .q-card .ph { display: none; }
+  :root .dp-clients { padding-block: 28px; }
+  :root .clients { gap: 14px; }
+  :root .clients .label { font-size: 14px; }
+  :root .clients ul { gap: 14px 22px; }
+  :root .clients li img { height: 24px; max-width: 96px; }
+  :root .dp-hero .oh-photo { aspect-ratio: 16 / 10; }
+  :root .dp-hero .oh-photo img { object-position: 50% 30%; }
+  :root .dp-hero .btn-go { display: none; }
+  :root .dp-why-cards { gap: 10px; }
+  :root .dp-why-cards .val { flex-direction: row; gap: 14px; padding: 16px 18px; transform: none; }
+  :root .dp-why-cards .vm { zoom: .8; }
+  :root .dp-why-cards .val h3 { font-size: 18px; margin-bottom: 4px; }
+  :root .dp-why-cards .val p { font-size: 15px; line-height: 1.5; }
+  :root .gx-vis { height: 170px; min-height: 0; }
+  :root .dp-type { padding-bottom: 20px; gap: 10px; }
+  :root .dp-type h3 { font-size: 20px; }
+  :root .dp-type p { font-size: 15.5px; line-height: 1.5; }
+  :root .dp-type .fit { padding-top: 12px; }
+  :root .ais-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  :root .ais-tiles .t { padding: 16px; }
+  :root .ais-tiles .t > svg, :root .ais-tiles .st-ppl, :root .ais-tiles .rings, :root .ais-tiles .st-share, :root .ais-tiles .sh-lab { display: none; }
+  :root .ais-tiles .n { font-size: 30px; }
+  :root .ais-tiles .l { font-size: 14px; line-height: 1.45; }
+  :root .ais-tiles .src { font-size: 11.5px; margin-top: 8px; }
+  /* foto's: formaat en uitsnede op gsm */
+  .dp-hero .oh-photo { aspect-ratio: 1 / 1 !important; height: auto !important; }
+  .dp-hero .oh-photo img { object-position: 50% 58% !important; }
+}
+</style>
 <script>
 /* Nieuwe pagina begint altijd bovenaan, tenzij de link naar een sectie (#...) wijst (12/11) */
 (function () {
@@ -1457,6 +1509,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           <span class="eyebrow">Veelgestelde vragen</span>
           <h2 id="faq-title">Vraag het gewoon</h2>
           <div class="chips" id="faqChips"><button type="button" data-i="0" aria-pressed="true">Wat zijn AI-advertenties?</button><button type="button" data-i="1" aria-pressed="false">Kan dat al in België?</button><button type="button" data-i="2" aria-pressed="false">Ziet het bedrijf mijn gesprekken?</button><button type="button" data-i="3" aria-pressed="false">Zit ik lang vast aan een contract?</button></div>
+          <div class="faq-acc"><details name="faq" open><summary>Wat zijn AI-advertenties?</summary><p>Advertenties in AI-assistenten zoals ChatGPT en Microsoft Copilot. Ze verschijnen bij een antwoord, duidelijk gelabeld als advertentie en los van het antwoord zelf.</p></details><details name="faq"><summary>Kan dat al in België?</summary><p>In ChatGPT wel, sinds eind augustus 2026. Microsoft Copilot loopt via Microsoft Advertising. Advertenties in Google&#x27;s AI-overzicht zijn er nog niet in België; we volgen dat op.</p></details><details name="faq"><summary>Ziet het bedrijf mijn gesprekken?</summary><p>Nee. Bij ChatGPT krijgen adverteerders geen inzage in gesprekken. Gebruikers kunnen gepersonaliseerde advertenties ook uitzetten.</p></details><details name="faq"><summary>Zit ik lang vast aan een contract?</summary><p>Nee, je zit nergens aan vast en kan elke maand opzeggen. We raden wel aan om het minstens 3 maanden te proberen: pas dan zie je wat een campagne echt oplevert.</p></details></div>
           <a class="wa" href="https://wa.me/32483082477?text=Hey%20Ruben%2C%20ik%20heb%20een%20vraag%20over%20AI-advertenties%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
         </div>
         <div class="chat">
