@@ -62,7 +62,7 @@
     if (box) box.remove();
     box = document.createElement('div');
     box.className = 'ws-cc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-live', 'polite'); box.setAttribute('aria-label', 'Cookies');
-    box.innerHTML = '<div class="ws-cc-h"><img class="ws-av" src="img/ruben.jpg?v=lc1" alt="" aria-hidden="true"><div><div class="ws-t">Mogen we meten?</div><div class="ws-who">Ruben, Wildstroom</div></div></div>' +
+    box.innerHTML = '<div class="ws-cc-h"><img class="ws-av" src="img/ruben.jpg?v=lc1" alt="" aria-hidden="true"><div><div class="ws-t">Wij gebruiken cookies</div><div class="ws-who">Ruben, Wildstroom</div></div></div>' +
       '<p>Meten is ons vak: zo weten we wat werkt, ook op deze site. Met jouw akkoord zien we via Google Analytics welke pagina\'s bezoekers bekijken. Geen advertenties, geen doorverkoop. Meer in onze <a href="privacy.html">privacyverklaring</a>.</p>' +
       '<div class="ws-cc-b"><button type="button" class="ws-no">Nee, bedankt</button><button type="button" class="ws-ok">Ja, meet maar</button></div>';
     document.body.appendChild(box);
