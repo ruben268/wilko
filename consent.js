@@ -44,7 +44,7 @@
     '.ws-cc::before{content:"";position:absolute;right:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:#ffd600}' +
     '.ws-cc-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:#14142b;font-size:20px;font-weight:600;line-height:1.25;position:relative}' +
     '.ws-cc-h img{width:30px;height:30px;flex:none}' +
-    '.ws-cc p{margin:0 0 16px;position:relative}' +
+    '.ws-cc p{margin:0 0 16px;position:relative}.ws-cc p a{color:#4a3aff}' +
     '.ws-cc-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.ws-cc button{font:inherit;font-weight:500;font-size:16px;border-radius:10px;padding:12px 14px;cursor:pointer;border:1.5px solid #4a3aff;transition:background .2s,color .2s,border-color .2s}' +
     '.ws-cc .ws-ok{background:#4a3aff;color:#fff}.ws-cc .ws-ok:hover{background:#3022cd;border-color:#3022cd}' +
@@ -62,7 +62,7 @@
     box = document.createElement('div');
     box.className = 'ws-cc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-live', 'polite'); box.setAttribute('aria-label', 'Cookies');
     box.innerHTML = '<div class="ws-cc-h"><img src="img/favicon-wildstroom.svg" alt="" aria-hidden="true">Mogen we meten?</div>' +
-      '<p>We gebruiken Google Analytics om te zien welke pagina\'s je bezoekt, zodat we de site kunnen verbeteren. Zonder jouw akkoord meten we niets en plaatsen we geen cookies.</p>' +
+      '<p>We gebruiken Google Analytics om te zien welke pagina\'s je bezoekt, zodat we de site kunnen verbeteren. Zonder jouw akkoord meten we niets en plaatsen we geen cookies. Meer in onze <a href="privacy.html">privacyverklaring</a>.</p>' +
       '<div class="ws-cc-b"><button type="button" class="ws-no">Liever niet</button><button type="button" class="ws-ok">Ja, prima</button></div>';
     document.body.appendChild(box);
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('in'); }); });
