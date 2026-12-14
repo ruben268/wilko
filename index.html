@@ -380,8 +380,8 @@ svg.brand-mark { display: block; width: 36px; height: 36px; flex: none; }
 /* Meten wat telt: optie 2 (tekst + raster 2x2), sinds 03/11 */
 .approach-row.m2 { grid-template-columns: 5fr 7fr; gap: 72px; }
 @media (max-width: 900px) { .approach-row.m2 { grid-template-columns: 1fr; gap: var(--s5); } }
-@media (max-width: 600px) { .m2-grid { grid-template-columns: 1fr; } }
 .m2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 767px) { .m2-grid { grid-template-columns: 1fr; } }
 .m2-grid article { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
 .m2-grid .nr { color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums; }
 .m2-grid p { font-size: 16px; line-height: 1.6; margin: 0; } /* 26/11: was 15px, nu gelijk met de andere lopende tekst */
@@ -702,6 +702,63 @@ img.lz-in { animation: lzIn .45s ease both; }
 .drop li.cc a:hover, .drop li.cc a:focus-visible { background: #dbe3ff; }
 @media (min-width: 992px) { .drop { gap: 10px 14px; } .drop .drop-foot { margin-top: 4px; } }
 </style>
+<style id="mobiel">
+/* 14/12: compactere gsm-versie (keuzes uit de mobiele keuzetool). Enkel onder 768 px; desktop blijft ongewijzigd. */
+.faq-acc { display: none; } /* uitklapbare vragen: enkel op gsm, desktop houdt de chat */
+@media (max-width: 767px) {
+  .m2-grid h3 { overflow-wrap: anywhere; hyphens: auto; }
+  :root { --section-y: 48px; }
+  :root .hero-visual { aspect-ratio: auto; width: 100%; margin-top: 0; }
+  :root .hero-visual::before, :root .hero-visual .q1, :root .hero-visual .q2, :root .hero-visual .dash { display: none; }
+  :root .hero-visual .team-card { position: static; width: 100%; grid-template-columns: 1fr 1fr; padding: 14px 16px; }
+  :root .team-label { grid-column: 1 / -1; }
+  :root .hero-shapes { display: none; }
+  :root .hero { padding-bottom: 40px; }
+  :root .hero .btn-row .btn-secondary { display: none; }
+  :root .platforms-band { padding-block: 20px; }
+  :root .platforms { gap: 10px; }
+  :root .platforms .label { font-size: 13px; }
+  :root .platforms ul { gap: 10px 18px; }
+  :root .platforms .lg { zoom: .6; }
+  :root .pain-cta { aspect-ratio: auto; min-height: 0; box-shadow: none; overflow: visible; background: none; }
+  :root .pain-cta .photo, :root .pain-cta .deco { display: none; }
+  :root .pain-cta .btn-accent { position: static; width: 100%; justify-content: space-between; }
+  :root .service-grid { gap: 10px; }
+  :root .service { grid-template-columns: 44px minmax(0,1fr) 28px; grid-template-areas: "icon title arrow" "icon desc arrow"; grid-template-rows: auto auto; gap: 2px 14px; padding: 14px 16px; }
+  :root .service .icon { width: 44px; height: 44px; border-radius: 12px; align-self: center; }
+  :root .service h3 { font-size: 18px; }
+  :root .service p { font-size: 14.5px; line-height: 1.45; min-height: 0; padding: 0; text-wrap: pretty; }
+  :root .service .arrow { align-self: center; margin: 0; width: 28px; height: 28px; }
+  :root #aanpak .approach-row:first-child .media { display: none; }
+  :root #aanpak .approach-row:first-child .copy p:nth-of-type(2) { display: none; }
+  :root .m2-grid { grid-template-columns: 1fr; gap: 10px; }
+  :root .m2-grid article { padding: 16px 18px; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 4px 14px; }
+  :root .m2-top { grid-row: 1 / 3; margin: 0; }
+  :root .m2-ic { width: 44px; height: 44px; border-radius: 12px; }
+  :root .m2-grid .nr { display: none; }
+  :root .m2-grid h3 { grid-column: 2; font-size: 17px; margin: 0; }
+  :root .m2-grid p { grid-column: 2; font-size: 15px; line-height: 1.5; }
+  :root .duo-photos.single .person img { aspect-ratio: 16 / 10; object-position: 50% 35%; }
+  :root .duo-grid { gap: 40px; }
+  :root .duo-copy .checks { display: none; }
+  :root .chips, :root .faq .chat { display: none; }
+  :root .faq-acc { display: block; margin-top: 8px; border-top: 1px solid var(--line); }
+  .faq-acc details { border-bottom: 1px solid var(--line); }
+  .faq-acc summary { list-style: none; cursor: pointer; font: 500 18px/1.35 var(--font); color: var(--ink); padding: 16px 30px 16px 2px; position: relative; }
+  .faq-acc summary::-webkit-details-marker { display: none; }
+  .faq-acc summary::after { content: "+"; position: absolute; right: 4px; top: 13px; font-size: 22px; color: var(--primary); }
+  .faq-acc details[open] summary { color: var(--primary); font-weight: 600; }
+  .faq-acc details[open] summary::after { content: "–"; }
+  .faq-acc p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; }
+  :root .faq-acc + .wa, :root .wa { margin-top: 20px; }
+  :root .cph .cph-img, :root .cph .cph-tint, :root .cph::before { display: none; }
+  :root .cph { min-height: 0; }
+  :root .field:has(#f-bron) { display: none; }
+  :root .footer { padding-block: 36px 24px; }
+  :root .footer-grid > div:nth-child(2), :root .footer-grid > div:nth-child(3) { display: none; }
+  :root .footer-grid { gap: 20px; }
+}
+</style>
 
 <header class="site-header" id="top">
   <div class="topbar">
@@ -1014,6 +1071,7 @@ img.lz-in { animation: lzIn .45s ease both; }
           <span class="eyebrow">Veelgestelde vragen</span>
           <h2 id="faq-title">Vraag het gewoon</h2>
           <div class="chips" id="faqChips"><button type="button" data-i="0" aria-pressed="true">Lange-termijn commitment nodig?</button><button type="button" data-i="1" aria-pressed="false">Weet ik vooraf wat de kosten zullen zijn?</button><button type="button" data-i="2" aria-pressed="false">Waarom is een website audit belangrijk?</button><button type="button" data-i="3" aria-pressed="false">Zowel voor B2B als B2C?</button></div>
+          <div class="faq-acc"><details name="faq" open><summary>Lange-termijn commitment nodig?</summary><p>Zeker niet! Wij vragen alleen om een engagement van 3 maanden. Dit geeft ons genoeg tijd om de eerste doelen te halen en te laten zien dat onze aanpak werkt. Onze dienstverlening blijft sowieso maandelijks opzegbaar.</p></details><details name="faq"><summary>Weet ik vooraf wat de kosten zullen zijn?</summary><p>Ja. Je weet op voorhand wat je betaalt — geen verrassingen achteraf. We werken met een vast maandelijks bedrag dat past bij jouw situatie.</p></details><details name="faq"><summary>Waarom is een website audit belangrijk?</summary><p>Voor we advertenties opstarten, checken we of je website klaar is om bezoekers te ontvangen. Want een goede advertentie op een trage of onduidelijke website is zonde van het verloren budget. Zo weten we zeker dat elke klik ook effectief iets oplevert.</p></details><details name="faq"><summary>Zowel voor B2B als B2C?</summary><p>Ja, voor beide. Bij B2B richten we ons op de juiste functies en sectoren. Bij B2C op interesses, gedrag en demografie. Het platform verschilt, de aanpak ook — maar het resultaat is hetzelfde: de juiste mensen bereiken.</p></details></div>
           <a class="wa" href="https://wa.me/32483082477?text=Hey%20Ruben%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Eigen vraag? <b>Stel ze via WhatsApp</b></span></a>
         </div>
         <div class="chat">
