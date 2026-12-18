@@ -1069,6 +1069,15 @@ img.lz-in { animation: lzIn .45s ease both; }
 .tk-line a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tk-line .go { vertical-align: -3px; margin-left: 4px; transition: transform .2s; }
 .tk-line a:hover .go { transform: translateX(4px); }
+/* ===== Sectoren: lijstje onder "Wie zoekt, wil iets" ===== */
+.sct { margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px var(--s6); align-items: start; }
+.sct h3 { font-size: 22px; line-height: 1.3; text-wrap: balance; }
+.sct ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; grid-column: 2; grid-row: 1 / 3; }
+.sct li { background: var(--lavender); color: var(--primary-deep); border-radius: 99px; padding: 9px 18px; font-size: 16px; font-weight: 500; line-height: 1.3; }
+.sct p { font-size: 16px; line-height: 1.5; } .sct a { color: var(--primary); font-weight: 500; text-decoration: none; } .sct a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 601px) and (max-width: 991px) { .sct { margin-top: calc(var(--s6) * 2); } }
+@media (min-width: 992px) { .sct { margin-top: 112px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; } }
+@media (max-width: 991px) { .sct { grid-template-columns: minmax(0, 1fr); gap: 16px; } .sct ul { grid-column: 1; grid-row: auto; gap: 8px; } .sct li { font-size: 15px; padding: 8px 14px; } }
 </style>
 <style id="mobiel">
 /* 14/12: compactere gsm-versie (keuzes uit de mobiele keuzetool). Enkel onder 768 px; desktop blijft ongewijzigd. */
@@ -1217,6 +1226,9 @@ img.lz-in { animation: lzIn .45s ease both; }
         <a class="text-link" href="#advies">Vraag vrijblijvend advies</a>
       </div>
       <div class="dp-why-cards"><article class="val"><span class="vm m-duo" aria-hidden="true"><i></i><i></i></span><div><h3>Op het juiste moment</h3><p>Je verschijnt net wanneer iemand naar jouw product of dienst zoekt. Warmer wordt een lead niet.</p></div></article><article class="val"><span class="vm m-tri" aria-hidden="true"><i></i><i></i></span><div><h3>Bij de juiste mensen</h3><p>We kiezen zoekwoorden, regio en tijdstip. En wie al eens op je website was, ziet je terug.</p></div></article><article class="val"><span class="vm m-sq" aria-hidden="true"><i></i><i></i></span><div><h3>Snel zichtbaar</h3><p>Geen maanden wachten zoals bij SEO. Klikken en bezoekers zie je vaak al binnen enkele dagen.</p></div></article><article class="val"><span class="vm m-mix" aria-hidden="true"><i></i><i></i></span><div><h3>Elke euro meetbaar</h3><p>Je ziet wat een klik kost, maar vooral wat een aanvraag kost. Zo gaat je budget naar de zoekwoorden die klanten opleveren.</p></div></article></div>
+    </div>
+    <div class="wrap wrap-sct">
+      <div class="sct"><h3>In deze sectoren zoeken klanten elke dag</h3><ul><li>Energie &amp; renovatie</li><li>Bouw &amp; verbouwing</li><li>Industrie &amp; B2B</li><li>Auto &amp; mobiliteit</li><li>Vastgoed</li><li>Juridisch &amp; advies</li><li>Software</li><li>Winkels &amp; webshops</li></ul><p>Staat de jouwe er niet bij? <a href="#contact">Vraag het ons gerust</a></p></div>
     </div>
   </section>
 
