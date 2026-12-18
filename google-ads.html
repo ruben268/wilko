@@ -1063,6 +1063,12 @@ img.lz-in { animation: lzIn .45s ease both; }
 .dp-step .krijgt { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--ink); }
 .dp-step .krijgt b { font-weight: 600; color: var(--primary); margin-right: 8px; }
 @media (max-width: 767px) { :root .dp-step .krijgt { padding-top: 8px; margin-top: 4px; } }
+/* Link naar de takenlijst (18/12) */
+.dp-incl-list .tk-line { margin: auto 0 0; padding-top: var(--s3); border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; }
+.tk-line a { color: var(--primary); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.tk-line a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tk-line .go { vertical-align: -3px; margin-left: 4px; transition: transform .2s; }
+.tk-line a:hover .go { transform: translateX(4px); }
 </style>
 <style id="mobiel">
 /* 14/12: compactere gsm-versie (keuzes uit de mobiele keuzetool). Enkel onder 768 px; desktop blijft ongewijzigd. */
@@ -1232,6 +1238,7 @@ img.lz-in { animation: lzIn .45s ease both; }
       <div class="dp-incl-list">
         <div><span class="eyebrow">Wat we aanbieden</span><h2 id="incl-title">Alles wat een campagne nodig heeft</h2></div>
         <ul class="checks"><li>Audit van je website, concurrenten en doelgroep</li><li>Een strategie op basis van duidelijke doelstellingen</li><li>Campagnes opgezet, teksten geschreven, versies getest</li><li>Elke maand een rapport én een gesprek</li><li>Doorlopend bijsturen op basis van cijfers</li><li>Eén vast aanspreekpunt, geen tussenpersonen</li></ul>
+        <p class="tk-line">Benieuwd wat we precies doen? <a href="google-ads-taken.html">Bekijk de volledige lijst <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
       <aside class="dp-price" aria-label="Prijs">
         <span class="from">Vanaf</span>
